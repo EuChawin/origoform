@@ -5,14 +5,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = ORIGOFORM_CONFIG.siteUrl;
   const routes = [
     { path: "", priority: 1.0 },
-    { path: "/demos", priority: 0.95 },
-    { path: "/demos/morrow-cafe", priority: 0.8 },
-    { path: "/demos/maison-aura", priority: 0.8 },
-    { path: "/demos/forma-studio", priority: 0.8 },
-    { path: "/demos/kestrel", priority: 0.8 },
-    { path: "/services", priority: 0.9 },
-    { path: "/about", priority: 0.8 },
+    { path: "/services", priority: 0.95 },
+    { path: "/demos", priority: 0.9 },
     { path: "/start", priority: 0.9 },
+    { path: "/about", priority: 0.8 },
+    { path: "/privacy", priority: 0.4 },
+    { path: "/demos/morrow-cafe", priority: 0.6 },
+    { path: "/demos/maison-aura", priority: 0.6 },
+    { path: "/demos/forma-studio", priority: 0.6 },
+    { path: "/demos/kestrel", priority: 0.6 },
   ].map(({ path, priority }) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date().toISOString(),

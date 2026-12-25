@@ -243,21 +243,21 @@ const MENU_DATA: Record<
 
 const GALLERY_ITEMS = [
   {
-    src: "/images/demos/morrow/hero.jpg",
+    src: "/images/demos/morrow/hero.webp",
     enTitle: "The Morning Bar",
     thTitle: "บาร์กาแฟยามเช้า",
     enCap: "Hand-poured coffee and soft natural light from 07:30 daily.",
     thCap: "กาแฟดริปแก้วต่อแก้วท่ามกลางแสงธรรมชาติตั้งแต่ 07:30 น.",
   },
   {
-    src: "/images/demos/morrow/menu-table.jpg",
+    src: "/images/demos/morrow/menu-table.webp",
     enTitle: "Table Rituals",
     thTitle: "โต๊ะเล็กกับขนมอบสด",
     enCap: "Seasonal drinks paired with small-batch laminated pastries.",
     thCap: "เครื่องดื่มตามฤดูกาลจับคู่ครัวซองต์และขนมโฮมเมด",
   },
   {
-    src: "/images/demos/morrow/interior.jpg",
+    src: "/images/demos/morrow/interior.webp",
     enTitle: "A Quiet Corner in Ari",
     thTitle: "มุมเงียบ ๆ ในอารีย์",
     enCap: "Warm oak tables, soft linen light, and unhurried conversation.",
@@ -465,7 +465,7 @@ export function MorrowCafeDemo() {
                 style={{ borderColor: "#DDD4C6", backgroundColor: "#E8E0D2" }}
               >
                 <Image
-                  src="/images/demos/morrow/hero.jpg"
+                  src="/images/demos/morrow/hero.webp"
                   alt="Morrow Café specialty pour-over and coffee bar"
                   fill
                   priority
@@ -490,7 +490,7 @@ export function MorrowCafeDemo() {
                 style={{ borderColor: "#D6CBB8", backgroundColor: "#E4D9C7" }}
               >
                 <Image
-                  src="/images/demos/morrow/interior.jpg"
+                  src="/images/demos/morrow/interior.webp"
                   alt="Morrow Café calm interior in Ari"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -741,7 +741,7 @@ export function MorrowCafeDemo() {
                 style={{ borderColor: "#DDD4C6", backgroundColor: "#E8E0D2" }}
               >
                 <Image
-                  src="/images/demos/morrow/menu-table.jpg"
+                  src="/images/demos/morrow/menu-table.webp"
                   alt="Morrow Café table with coffee and pastries"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -845,6 +845,14 @@ export function MorrowCafeDemo() {
                 @morrowcafe.demo
               </p>
             </div>
+
+            <Link
+              href="/start?service=business-websites&demo=morrow-cafe"
+              className="w-full mb-3 py-2.5 px-4 rounded-xl text-xs font-semibold text-center block text-white"
+              style={{ backgroundColor: "#1D4ED8" }}
+            >
+              {cafeLang === "th" ? "อยากได้เว็บคาเฟ่แบบนี้? ติดต่อ Origoform →" : "Want a real café site like this? →"}
+            </Link>
 
             <button
               type="button"

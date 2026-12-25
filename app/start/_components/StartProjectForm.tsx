@@ -12,10 +12,12 @@ import {
   Linkedin,
   Mail,
   Send,
+  ShieldCheck,
 } from "lucide-react";
 import { ORIGOFORM_CONFIG } from "@/lib/data/origoform";
 import { getDemoBySlug } from "@/lib/data/demos";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { useCurrency } from "@/lib/i18n/CurrencyProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 import { SAFE_EMAIL_REGEX } from "@/lib/security/validation";
 import {
@@ -32,18 +34,45 @@ const DEMO_BUSINESS_TYPE_MAP: Record<string, string> = {
   kestrel: "Startup / SaaS Product",
 };
 
+const SOURCE_PARAM_MAP: Record<string, string> = {
+  portfolio: "Founder Portfolio (euchawin.vercel.app)",
+  euchawin: "Founder Portfolio (euchawin.vercel.app)",
+  linkedin: "LinkedIn",
+  github: "GitHub",
+};
+
 type FieldErrors = Partial<
   Record<"name" | "email" | "project_summary" | "service_type", string>
 >;
 
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          callback: (token: string) => void;
+          "expired-callback"?: () => void;
+          theme?: "light" | "dark" | "auto";
+        }
+      ) => string;
+      reset?: (widgetId?: string) => void;
+    };
+  }
+}
+
 export function StartProjectForm({
   initialService,
   initialDemo,
+  initialSource,
 }: {
   initialService?: string;
   initialDemo?: string;
+  initialSource?: string;
 }) {
   const { lang } = useLanguage();
+  const { marketCurrency, setMarketCurrency } = useCurrency();
   const allT = getTranslations(lang);
   const t = allT.start;
   const pricingMarketNote = allT.services.pricingMarketNote;
@@ -57,8 +86,6 @@ export function StartProjectForm({
     : "landing-pages";
 
   const [serviceType, setServiceType] = useState<string>(validInitial);
-  const [market, setMarket] = useState<"THB" | "USD">(lang === "th" ? "THB" : "USD");
-  const marketTouchedRef = useRef(false);
   const [budgetRange, setBudgetRange] = useState<string>("");
   const [timeline, setTimeline] = useState<string>("1 month");
   const [businessType, setBusinessType] = useState<string>(
@@ -71,27 +98,53 @@ export function StartProjectForm({
   const [referenceUrl, setReferenceUrl] = useState<string>(
     matchedDemo ? `${ORIGOFORM_CONFIG.siteUrl}${matchedDemo.route}` : ""
   );
-  const [sourceChannel, setSourceChannel] = useState<string>("");
-  const [showOptionalDetails, setShowOptionalDetails] = useState<boolean>(
-    Boolean(matchedDemo)
+  const [sourceChannel, setSourceChannel] = useState<string>(
+    initialSource ? SOURCE_PARAM_MAP[initialSource.toLowerCase()] || "" : ""
   );
+  // Keep optional details collapsed by default so mobile users reach submit faster
+  const [showOptionalDetails, setShowOptionalDetails] = useState<boolean>(false);
   const [formState, setFormState] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [serverError, setServerError] = useState<string | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [copied, setCopied] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string>("");
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
   const lastSubmittedRef = useRef<number>(0);
   const successHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
+
   useEffect(() => {
-    if (!marketTouchedRef.current) {
-      setMarket(lang === "th" ? "THB" : "USD");
-    }
     if (!langTouchedRef.current) {
       setPreferredLanguage(lang === "th" ? "thai" : "english");
     }
   }, [lang]);
+
+  useEffect(() => {
+    if (!turnstileSiteKey || !turnstileRef.current) return;
+    const mountWidget = () => {
+      if (window.turnstile && turnstileRef.current && turnstileRef.current.childElementCount === 0) {
+        window.turnstile.render(turnstileRef.current, {
+          sitekey: turnstileSiteKey,
+          theme: "auto",
+          callback: (token) => setTurnstileToken(token),
+          "expired-callback": () => setTurnstileToken(""),
+        });
+      }
+    };
+    if (window.turnstile) {
+      mountWidget();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = mountWidget;
+    document.head.appendChild(script);
+  }, [turnstileSiteKey]);
 
   useEffect(() => {
     if (formState === "success") {
@@ -99,13 +152,12 @@ export function StartProjectForm({
     }
   }, [formState]);
 
-  const budgetOptions = getLocalizedBudgets(market, lang);
+  const budgetOptions = getLocalizedBudgets(marketCurrency, lang);
   const timelineOptions = getLocalizedTimelines(lang);
   const sourceOptions = getLocalizedSources(lang);
 
   const handleMarketChange = (next: "THB" | "USD") => {
-    marketTouchedRef.current = true;
-    setMarket(next);
+    setMarketCurrency(next);
     setBudgetRange("");
   };
 
@@ -182,7 +234,7 @@ export function StartProjectForm({
           company,
           contact_handle: contactHandle,
           service_type: serviceType,
-          market,
+          market: marketCurrency,
           budget_range: budgetRange,
           timeline,
           business_type: businessType,
@@ -190,6 +242,7 @@ export function StartProjectForm({
           reference_url: referenceUrl.trim(),
           project_summary: projectSummary,
           source_channel: sourceChannel,
+          turnstile_token: turnstileToken || undefined,
           _gotcha: gotcha,
         }),
       });
@@ -204,6 +257,7 @@ export function StartProjectForm({
         setTimeline("1 month");
         setReferenceUrl("");
         setSourceChannel("");
+        setTurnstileToken("");
       } else {
         setServerError(
           lang === "th"
@@ -226,38 +280,41 @@ export function StartProjectForm({
 
   const hasValidationErrors = Object.values(errors).some(Boolean);
   const inputClass =
-    "w-full px-4 py-2.5 min-h-[44px] rounded-lg border text-body outline-none transition-colors duration-150 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] placeholder:text-[var(--text-tertiary)]";
+    "w-full px-4 py-2.5 min-h-[44px] rounded-[3px] border text-body outline-none transition-colors duration-150 focus:border-[var(--of-accent)] focus:ring-1 focus:ring-[var(--of-accent)] placeholder:text-[var(--of-ink-3)]";
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <div className="lg:col-span-8">
         <div
-          className="rounded-2xl border p-4 sm:p-6 md:p-9"
+          className="border p-5 sm:p-7 md:p-9"
           style={{
-            background: "var(--bg-surface)",
-            borderColor: "var(--border)",
-            boxShadow: "var(--shadow-md)",
+            background: "var(--of-surface)",
+            borderColor: "var(--of-border-strong)",
           }}
         >
           {formState === "success" ? (
             <div role="status" className="py-12 text-center flex flex-col items-center">
               <div
-                className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
-                style={{ background: "var(--accent-muted)", color: "var(--accent)" }}
+                className="w-14 h-14 flex items-center justify-center mb-6 border"
+                style={{
+                  background: "var(--of-accent-muted)",
+                  borderColor: "var(--of-accent)",
+                  color: "var(--of-accent)",
+                }}
               >
-                <Send size={24} aria-hidden="true" />
+                <Send size={22} aria-hidden="true" />
               </div>
               <h2
                 ref={successHeadingRef}
                 tabIndex={-1}
-                className="font-serif text-h2 mb-3 focus:outline-none"
-                style={{ color: "var(--text-primary)" }}
+                className="font-display font-bold text-h2 mb-3 focus:outline-none"
+                style={{ color: "var(--of-ink)" }}
               >
                 {t.successTitle}
               </h2>
               <p
                 className="text-body-lg mb-8 max-w-md mx-auto leading-relaxed"
-                style={{ color: "var(--text-secondary)" }}
+                style={{ color: "var(--of-ink-2)" }}
               >
                 {t.successBody}
               </p>
@@ -288,21 +345,31 @@ export function StartProjectForm({
 
               {matchedDemo && (
                 <div
-                  className="rounded-xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-body-sm"
+                  className="border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-body-sm"
                   style={{
-                    background: "var(--accent-muted)",
-                    borderColor: "var(--accent)",
-                    color: "var(--text-primary)",
+                    background: "var(--of-accent-muted)",
+                    borderColor: "var(--of-accent)",
+                    color: "var(--of-ink)",
                   }}
                 >
-                  <span>
-                    {t.demoContextPrefix}{" "}
-                    <strong style={{ color: "var(--accent)" }}>{matchedDemo.name}</strong>
-                  </span>
+                  <div>
+                    <span>
+                      {t.demoContextPrefix}{" "}
+                      <strong style={{ color: "var(--of-accent)" }}>{matchedDemo.name}</strong>
+                    </span>
+                    <span
+                      className="block font-mono text-[11px] mt-0.5"
+                      style={{ color: "var(--of-ink-2)" }}
+                    >
+                      {lang === "th"
+                        ? `กรอกล่วงหน้าแล้ว: ${businessType} + ลิงก์อ้างอิง ${matchedDemo.name}`
+                        : `Pre-filled: ${businessType} + ${matchedDemo.name} reference`}
+                    </span>
+                  </div>
                   <Link
                     href={matchedDemo.route}
-                    className="text-xs font-medium underline underline-offset-4"
-                    style={{ color: "var(--accent)" }}
+                    className="text-xs font-semibold underline underline-offset-4 shrink-0"
+                    style={{ color: "var(--of-accent)" }}
                   >
                     {t.demoContextLink}
                   </Link>
@@ -311,11 +378,11 @@ export function StartProjectForm({
 
               <fieldset>
                 <legend
-                  className="text-caption uppercase tracking-wider font-medium mb-3"
-                  style={{ color: "var(--text-secondary)" }}
+                  className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold mb-3"
+                  style={{ color: "var(--of-ink-2)" }}
                 >
                   {t.serviceLabel}{" "}
-                  <span aria-hidden="true" style={{ color: "var(--accent)" }}>
+                  <span aria-hidden="true" style={{ color: "var(--of-accent)" }}>
                     *
                   </span>
                 </legend>
@@ -327,12 +394,16 @@ export function StartProjectForm({
                       aria-pressed={serviceType === opt.id}
                       onClick={() => setServiceType(opt.id)}
                       className={cn(
-                        "px-3.5 py-2 min-h-[40px] rounded-lg text-body-sm font-medium border transition-colors",
+                        "px-3.5 py-2 min-h-[40px] rounded-[3px] text-body-sm font-medium border transition-colors",
                         serviceType === opt.id
-                          ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
-                          : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50 hover:text-[var(--text-primary)]"
+                          ? "border-[var(--of-ink)] font-semibold"
+                          : "border-[var(--of-border)] text-[var(--of-ink-2)] hover:border-[var(--of-accent)] hover:text-[var(--of-ink)]"
                       )}
-                      style={serviceType === opt.id ? undefined : { background: "var(--bg)" }}
+                      style={
+                        serviceType === opt.id
+                          ? { backgroundColor: "var(--of-ink)", color: "var(--of-bg)" }
+                          : { backgroundColor: "var(--of-bg)" }
+                      }
                     >
                       {opt.label}
                     </button>
@@ -342,8 +413,8 @@ export function StartProjectForm({
 
               <fieldset>
                 <legend
-                  className="text-caption uppercase tracking-wider font-medium mb-2.5"
-                  style={{ color: "var(--text-secondary)" }}
+                  className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold mb-2.5"
+                  style={{ color: "var(--of-ink-2)" }}
                 >
                   {t.preferredLangLabel}
                 </legend>
@@ -358,15 +429,15 @@ export function StartProjectForm({
                         setPreferredLanguage(opt.value);
                       }}
                       className={cn(
-                        "px-3.5 py-2 min-h-[40px] rounded-lg text-caption font-medium border transition-colors",
+                        "px-3.5 py-2 min-h-[40px] rounded-[3px] text-caption font-semibold border transition-colors",
                         preferredLanguage === opt.value
-                          ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
-                          : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50"
+                          ? "border-[var(--of-accent)] text-[var(--of-accent)] bg-[var(--of-accent-muted)]"
+                          : "border-[var(--of-border)] text-[var(--of-ink-2)] hover:border-[var(--of-accent)]"
                       )}
                       style={
                         preferredLanguage === opt.value
                           ? undefined
-                          : { background: "var(--bg)" }
+                          : { backgroundColor: "var(--of-bg)" }
                       }
                     >
                       {opt.label}
@@ -374,7 +445,7 @@ export function StartProjectForm({
                   ))}
                 </div>
                 {preferredLanguage === "bilingual" && (
-                  <p className="text-caption mt-2" style={{ color: "var(--text-tertiary)" }}>
+                  <p className="text-caption mt-2 font-mono" style={{ color: "var(--of-ink-3)" }}>
                     {lang === "th"
                       ? "ระบบสลับสองภาษาไทย–อังกฤษ เป็นบริการเสริม +฿3,500 / +$150 ครับ"
                       : "Bilingual TH + EN switching is available as a +฿3,500 / +$150 add-on."}
@@ -385,32 +456,30 @@ export function StartProjectForm({
               <fieldset>
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
                   <legend
-                    className="text-caption uppercase tracking-wider font-medium"
-                    style={{ color: "var(--text-secondary)" }}
+                    className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold"
+                    style={{ color: "var(--of-ink-2)" }}
                   >
                     {t.budgetLabel}
                   </legend>
                   <div
                     role="group"
                     aria-label={allT.services.currencyLabel}
-                    className="inline-flex p-0.5 rounded-full border"
-                    style={{ background: "var(--bg)", borderColor: "var(--border)" }}
+                    className="inline-flex p-0.5 border"
+                    style={{ background: "var(--of-bg)", borderColor: "var(--of-border-strong)" }}
                   >
                     {(["THB", "USD"] as const).map((m) => (
                       <button
                         key={m}
                         type="button"
-                        aria-pressed={market === m}
+                        aria-pressed={marketCurrency === m}
                         onClick={() => handleMarketChange(m)}
                         className={cn(
-                          "px-3.5 min-h-[40px] rounded-full text-xs font-medium transition-colors whitespace-nowrap",
-                          market === m
-                            ? "text-white"
-                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          "px-3 min-h-[40px] text-xs font-mono font-semibold transition-colors whitespace-nowrap",
+                          marketCurrency !== m && "text-[var(--of-ink-2)] hover:text-[var(--of-ink)]"
                         )}
                         style={
-                          market === m
-                            ? { backgroundColor: "var(--btn-primary-bg)" }
+                          marketCurrency === m
+                            ? { backgroundColor: "var(--of-ink)", color: "var(--of-bg)" }
                             : undefined
                         }
                       >
@@ -419,7 +488,7 @@ export function StartProjectForm({
                     ))}
                   </div>
                 </div>
-                <p className="text-caption mb-3" style={{ color: "var(--text-tertiary)" }}>
+                <p className="text-caption font-mono mb-3" style={{ color: "var(--of-ink-3)" }}>
                   {pricingMarketNote}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -430,12 +499,12 @@ export function StartProjectForm({
                       aria-pressed={budgetRange === value}
                       onClick={() => setBudgetRange(budgetRange === value ? "" : value)}
                       className={cn(
-                        "px-3.5 py-2 min-h-[40px] rounded-full text-caption font-medium border transition-colors",
+                        "px-3.5 py-2 min-h-[40px] rounded-[3px] text-caption font-mono font-medium border transition-colors",
                         budgetRange === value
-                          ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
-                          : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50"
+                          ? "border-[var(--of-accent)] text-[var(--of-accent)] bg-[var(--of-accent-muted)]"
+                          : "border-[var(--of-border)] text-[var(--of-ink-2)] hover:border-[var(--of-accent)]"
                       )}
-                      style={budgetRange === value ? undefined : { background: "var(--bg)" }}
+                      style={budgetRange === value ? undefined : { background: "var(--of-bg)" }}
                     >
                       {label}
                     </button>
@@ -445,8 +514,8 @@ export function StartProjectForm({
 
               <fieldset>
                 <legend
-                  className="text-caption uppercase tracking-wider font-medium mb-3"
-                  style={{ color: "var(--text-secondary)" }}
+                  className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold mb-3"
+                  style={{ color: "var(--of-ink-2)" }}
                 >
                   {t.timelineLabel}
                 </legend>
@@ -458,12 +527,12 @@ export function StartProjectForm({
                       aria-pressed={timeline === value}
                       onClick={() => setTimeline(value)}
                       className={cn(
-                        "px-3.5 py-2 min-h-[40px] rounded-full text-caption font-medium border transition-colors",
+                        "px-3.5 py-2 min-h-[40px] rounded-[3px] text-caption font-medium border transition-colors",
                         timeline === value
-                          ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
-                          : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50"
+                          ? "border-[var(--of-accent)] text-[var(--of-accent)] bg-[var(--of-accent-muted)]"
+                          : "border-[var(--of-border)] text-[var(--of-ink-2)] hover:border-[var(--of-accent)]"
                       )}
-                      style={timeline === value ? undefined : { background: "var(--bg)" }}
+                      style={timeline === value ? undefined : { background: "var(--of-bg)" }}
                     >
                       {label}
                     </button>
@@ -471,15 +540,15 @@ export function StartProjectForm({
                 </div>
               </fieldset>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="start-name"
-                    className="text-caption uppercase tracking-wider font-medium"
-                    style={{ color: "var(--text-secondary)" }}
+                    className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold"
+                    style={{ color: "var(--of-ink-2)" }}
                   >
                     {t.nameLabel}{" "}
-                    <span aria-hidden="true" style={{ color: "var(--accent)" }}>
+                    <span aria-hidden="true" style={{ color: "var(--of-accent)" }}>
                       *
                     </span>
                   </label>
@@ -496,17 +565,13 @@ export function StartProjectForm({
                     onChange={() => errors.name && setErrors((e) => ({ ...e, name: undefined }))}
                     className={inputClass}
                     style={{
-                      background: "var(--bg)",
-                      borderColor: errors.name ? "#B91C1C" : "var(--border)",
-                      color: "var(--text-primary)",
+                      background: "var(--of-bg)",
+                      borderColor: errors.name ? "#B91C1C" : "var(--of-border)",
+                      color: "var(--of-ink)",
                     }}
                   />
                   {errors.name && (
-                    <p
-                      id="start-name-error"
-                      role="alert"
-                      className="text-xs text-red-700 dark:text-red-400"
-                    >
+                    <p id="start-name-error" role="alert" className="text-xs text-red-700 dark:text-red-400">
                       {errors.name}
                     </p>
                   )}
@@ -515,11 +580,11 @@ export function StartProjectForm({
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="start-email"
-                    className="text-caption uppercase tracking-wider font-medium"
-                    style={{ color: "var(--text-secondary)" }}
+                    className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold"
+                    style={{ color: "var(--of-ink-2)" }}
                   >
                     {t.emailLabel}{" "}
-                    <span aria-hidden="true" style={{ color: "var(--accent)" }}>
+                    <span aria-hidden="true" style={{ color: "var(--of-accent)" }}>
                       *
                     </span>
                   </label>
@@ -536,17 +601,13 @@ export function StartProjectForm({
                     onChange={() => errors.email && setErrors((e) => ({ ...e, email: undefined }))}
                     className={inputClass}
                     style={{
-                      background: "var(--bg)",
-                      borderColor: errors.email ? "#B91C1C" : "var(--border)",
-                      color: "var(--text-primary)",
+                      background: "var(--of-bg)",
+                      borderColor: errors.email ? "#B91C1C" : "var(--of-border)",
+                      color: "var(--of-ink)",
                     }}
                   />
                   {errors.email && (
-                    <p
-                      id="start-email-error"
-                      role="alert"
-                      className="text-xs text-red-700 dark:text-red-400"
-                    >
+                    <p id="start-email-error" role="alert" className="text-xs text-red-700 dark:text-red-400">
                       {errors.email}
                     </p>
                   )}
@@ -556,11 +617,11 @@ export function StartProjectForm({
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="start-summary"
-                  className="text-caption uppercase tracking-wider font-medium"
-                  style={{ color: "var(--text-secondary)" }}
+                  className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold"
+                  style={{ color: "var(--of-ink-2)" }}
                 >
                   {t.summaryLabel}{" "}
-                  <span aria-hidden="true" style={{ color: "var(--accent)" }}>
+                  <span aria-hidden="true" style={{ color: "var(--of-accent)" }}>
                     *
                   </span>
                 </label>
@@ -572,32 +633,34 @@ export function StartProjectForm({
                   aria-describedby={errors.project_summary ? "start-summary-error" : undefined}
                   maxLength={4000}
                   rows={5}
-                  placeholder={t.summaryPlaceholder}
+                  placeholder={
+                    matchedDemo
+                      ? lang === "th"
+                        ? `เช่น อยากทำเว็บไซต์สไตล์ ${matchedDemo.name} สำหรับธุรกิจของฉัน ประมาณ 4–5 หน้า...`
+                        : `e.g., Looking for a site inspired by ${matchedDemo.name} for our business — around 4–5 pages...`
+                      : t.summaryPlaceholder
+                  }
                   onChange={() =>
                     errors.project_summary &&
                     setErrors((e) => ({ ...e, project_summary: undefined }))
                   }
                   className={`${inputClass} resize-y`}
                   style={{
-                    background: "var(--bg)",
-                    borderColor: errors.project_summary ? "#B91C1C" : "var(--border)",
-                    color: "var(--text-primary)",
+                    background: "var(--of-bg)",
+                    borderColor: errors.project_summary ? "#B91C1C" : "var(--of-border)",
+                    color: "var(--of-ink)",
                   }}
                 />
                 {errors.project_summary && (
-                  <p
-                    id="start-summary-error"
-                    role="alert"
-                    className="text-xs text-red-700 dark:text-red-400"
-                  >
+                  <p id="start-summary-error" role="alert" className="text-xs text-red-700 dark:text-red-400">
                     {errors.project_summary}
                   </p>
                 )}
               </div>
 
               <div
-                className="rounded-xl border overflow-hidden"
-                style={{ borderColor: "var(--border)", background: "var(--bg)" }}
+                className="border overflow-hidden"
+                style={{ borderColor: "var(--of-border)", background: "var(--of-bg)" }}
               >
                 <button
                   type="button"
@@ -605,12 +668,12 @@ export function StartProjectForm({
                   aria-controls="start-optional-details"
                   onClick={() => setShowOptionalDetails((prev) => !prev)}
                   className="w-full px-4 py-3 min-h-[44px] flex items-center justify-between gap-3 text-left text-body-sm font-medium"
-                  style={{ color: "var(--text-secondary)" }}
+                  style={{ color: "var(--of-ink-2)" }}
                 >
                   <span>
                     {lang === "th"
-                      ? "เพิ่มรายละเอียดเพิ่มเติม (ประเภทธุรกิจ, LINE, ลิงก์เว็บอ้างอิง)"
-                      : "Add optional project details (business type, LINE, reference link)"}
+                      ? "เพิ่มรายละเอียดเสริม (ประเภทธุรกิจ, LINE, ลิงก์อ้างอิง)"
+                      : "Add optional details (business type, LINE, reference URL)"}
                   </span>
                   <ChevronDown
                     size={16}
@@ -625,15 +688,15 @@ export function StartProjectForm({
                 {showOptionalDetails && (
                   <div
                     id="start-optional-details"
-                    className="px-4 pb-5 pt-2 space-y-5 border-t"
-                    style={{ borderColor: "var(--border)" }}
+                    className="px-4 pb-5 pt-3 space-y-5 border-t"
+                    style={{ borderColor: "var(--of-border)" }}
                   >
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="start-business-type"
-                          className="text-caption uppercase tracking-wider font-medium"
-                          style={{ color: "var(--text-secondary)" }}
+                          className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold"
+                          style={{ color: "var(--of-ink-2)" }}
                         >
                           {t.businessTypeLabel}
                         </label>
@@ -643,9 +706,9 @@ export function StartProjectForm({
                           onChange={(e) => setBusinessType(e.target.value)}
                           className={inputClass}
                           style={{
-                            background: "var(--bg-surface)",
-                            borderColor: "var(--border)",
-                            color: "var(--text-primary)",
+                            background: "var(--of-surface)",
+                            borderColor: "var(--of-border)",
+                            color: "var(--of-ink)",
                           }}
                         >
                           <option value="">{t.businessTypePlaceholder}</option>
@@ -660,8 +723,8 @@ export function StartProjectForm({
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="start-company"
-                          className="text-caption uppercase tracking-wider font-medium"
-                          style={{ color: "var(--text-secondary)" }}
+                          className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold"
+                          style={{ color: "var(--of-ink-2)" }}
                         >
                           {t.companyLabel}
                         </label>
@@ -674,20 +737,20 @@ export function StartProjectForm({
                           placeholder={t.companyPlaceholder}
                           className={inputClass}
                           style={{
-                            background: "var(--bg-surface)",
-                            borderColor: "var(--border)",
-                            color: "var(--text-primary)",
+                            background: "var(--of-surface)",
+                            borderColor: "var(--of-border)",
+                            color: "var(--of-ink)",
                           }}
                         />
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="start-contact-handle"
-                          className="text-caption uppercase tracking-wider font-medium"
-                          style={{ color: "var(--text-secondary)" }}
+                          className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold"
+                          style={{ color: "var(--of-ink-2)" }}
                         >
                           {t.contactHandleLabel}
                         </label>
@@ -699,9 +762,9 @@ export function StartProjectForm({
                           placeholder={t.contactHandlePlaceholder}
                           className={inputClass}
                           style={{
-                            background: "var(--bg-surface)",
-                            borderColor: "var(--border)",
-                            color: "var(--text-primary)",
+                            background: "var(--of-surface)",
+                            borderColor: "var(--of-border)",
+                            color: "var(--of-ink)",
                           }}
                         />
                       </div>
@@ -709,8 +772,8 @@ export function StartProjectForm({
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="start-reference-url"
-                          className="text-caption uppercase tracking-wider font-medium"
-                          style={{ color: "var(--text-secondary)" }}
+                          className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold"
+                          style={{ color: "var(--of-ink-2)" }}
                         >
                           {t.referenceUrlLabel}
                         </label>
@@ -724,9 +787,9 @@ export function StartProjectForm({
                           placeholder={t.referenceUrlPlaceholder}
                           className={inputClass}
                           style={{
-                            background: "var(--bg-surface)",
-                            borderColor: "var(--border)",
-                            color: "var(--text-primary)",
+                            background: "var(--of-surface)",
+                            borderColor: "var(--of-border)",
+                            color: "var(--of-ink)",
                           }}
                         />
                       </div>
@@ -735,8 +798,8 @@ export function StartProjectForm({
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="start-source"
-                        className="text-caption uppercase tracking-wider font-medium"
-                        style={{ color: "var(--text-secondary)" }}
+                        className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold"
+                        style={{ color: "var(--of-ink-2)" }}
                       >
                         {t.sourceLabel}
                       </label>
@@ -746,9 +809,9 @@ export function StartProjectForm({
                         onChange={(e) => setSourceChannel(e.target.value)}
                         className={inputClass}
                         style={{
-                          background: "var(--bg-surface)",
-                          borderColor: "var(--border)",
-                          color: "var(--text-primary)",
+                          background: "var(--of-surface)",
+                          borderColor: "var(--of-border)",
+                          color: "var(--of-ink)",
                         }}
                       >
                         <option value="">{t.sourcePlaceholder}</option>
@@ -761,6 +824,42 @@ export function StartProjectForm({
                     </div>
                   </div>
                 )}
+              </div>
+
+              {turnstileSiteKey && (
+                <div ref={turnstileRef} className="min-h-[65px]" />
+              )}
+
+              {/* Compact checkout reassurance strip visible above submit on mobile & desktop */}
+              <div
+                className="border p-4 space-y-1.5 text-caption"
+                style={{
+                  backgroundColor: "var(--of-bg)",
+                  borderColor: "var(--of-border)",
+                  color: "var(--of-ink-2)",
+                }}
+              >
+                <p className="flex items-center gap-2 font-semibold" style={{ color: "var(--of-ink)" }}>
+                  <ShieldCheck size={14} aria-hidden="true" style={{ color: "var(--of-success)" }} />
+                  {lang === "th" ? "เงื่อนไขที่ชัดเจนก่อนชำระเงิน" : "Clear terms before any payment"}
+                </p>
+                <ul className="space-y-1 pl-5 list-disc">
+                  <li>
+                    {lang === "th"
+                      ? "แบ่งจ่าย 50/50 หลังอนุมัติลิงก์ตัวอย่างจริง (PromptPay / โอนธนาคาร / Wise)"
+                      : "50% deposit to start · 50% after live preview approval (PromptPay / Bank / Wise)"}
+                  </li>
+                  <li>
+                    {lang === "th"
+                      ? "รวมรอบแก้ไข 2 รอบ · เป็นเจ้าของโดเมนและโค้ด GitHub 100%"
+                      : "2 revision rounds included · 100% GitHub & domain ownership"}
+                  </li>
+                  <li>
+                    {lang === "th"
+                      ? "รับงานครั้งละ 1–2 โปรเจกต์ · วิศวกรตอบกลับเองภายใน 24–48 ชม."
+                      : "1–2 active builds at a time · direct engineer reply in 24–48h"}
+                  </li>
+                </ul>
               </div>
 
               {hasValidationErrors && (
@@ -791,20 +890,35 @@ export function StartProjectForm({
                 )}
               </button>
 
-              <p className="text-caption text-center" style={{ color: "var(--text-tertiary)" }}>
-                {t.privacyNote}
+              <p className="text-caption text-center" style={{ color: "var(--of-ink-3)" }}>
+                {lang === "th" ? (
+                  <>
+                    ข้อมูลของคุณถูกเก็บรักษาเพื่อใช้ติดต่อกลับเรื่องโปรเจกต์เท่านั้น ไม่ขายต่อหรือส่งโฆษณา อ่านรายละเอียดได้ใน{" "}
+                    <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--of-accent)]">
+                      นโยบายความเป็นส่วนตัว (PDPA)
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    Your brief is stored securely to respond to your project request and never sold or used for marketing. Read our{" "}
+                    <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--of-accent)]">
+                      Privacy Policy (PDPA)
+                    </Link>
+                    .
+                  </>
+                )}
               </p>
             </form>
           )}
         </div>
       </div>
 
-      <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
         <div
-          className="rounded-2xl border p-6 md:p-7"
+          className="border p-6"
           style={{
-            background: "var(--bg-surface)",
-            borderColor: "var(--border)",
+            background: "var(--of-surface)",
+            borderColor: "var(--of-border)",
           }}
         >
           <p className="section-label mb-4">{t.nextLabel}</p>
@@ -812,16 +926,16 @@ export function StartProjectForm({
             {t.nextSteps.map((s) => (
               <li key={s.n} className="flex gap-3">
                 <span
-                  className="font-mono text-caption font-medium pt-0.5 shrink-0"
-                  style={{ color: "var(--accent)" }}
+                  className="font-mono text-caption font-semibold pt-0.5 shrink-0"
+                  style={{ color: "var(--of-accent)" }}
                 >
                   {s.n}
                 </span>
                 <div>
-                  <p className="text-body-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+                  <p className="text-body-sm font-semibold" style={{ color: "var(--of-ink)" }}>
                     {s.t}
                   </p>
-                  <p className="text-caption leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                  <p className="text-caption leading-relaxed" style={{ color: "var(--of-ink-2)" }}>
                     {s.d}
                   </p>
                 </div>
@@ -831,30 +945,30 @@ export function StartProjectForm({
         </div>
 
         <div
-          className="rounded-2xl border p-6 md:p-7 space-y-4"
+          className="border p-6 space-y-4"
           style={{
-            background: "var(--bg-surface)",
-            borderColor: "var(--border)",
+            background: "var(--of-surface)",
+            borderColor: "var(--of-border)",
           }}
         >
           <p className="section-label">{t.directLabel}</p>
           <div className="flex flex-col gap-2.5">
             <a
               href={`mailto:${ORIGOFORM_CONFIG.email}`}
-              className="inline-flex items-center gap-2 text-body-sm font-medium hover:text-[var(--accent)] transition-colors break-all"
-              style={{ color: "var(--text-primary)" }}
+              className="inline-flex items-center gap-2 text-body-sm font-semibold hover:text-[var(--of-accent)] transition-colors break-all"
+              style={{ color: "var(--of-ink)" }}
             >
-              <Mail size={15} aria-hidden="true" className="shrink-0" style={{ color: "var(--accent)" }} />
+              <Mail size={15} aria-hidden="true" className="shrink-0" style={{ color: "var(--of-accent)" }} />
               <span>{ORIGOFORM_CONFIG.email}</span>
             </a>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] rounded-md border text-xs font-medium self-start"
+              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] rounded-[3px] border text-xs font-mono font-medium self-start"
               style={{
-                borderColor: "var(--border)",
-                background: "var(--bg)",
-                color: copied ? "var(--accent)" : "var(--text-secondary)",
+                borderColor: "var(--of-border-strong)",
+                background: "var(--of-bg)",
+                color: copied ? "var(--of-accent)" : "var(--of-ink-2)",
               }}
             >
               {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
@@ -865,7 +979,7 @@ export function StartProjectForm({
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2 border-t" style={{ borderColor: "var(--border)" }}>
+          <div className="flex flex-wrap gap-3 pt-2 border-t" style={{ borderColor: "var(--of-border)" }}>
             {[
               { label: "LinkedIn", href: ORIGOFORM_CONFIG.socials.linkedin, Icon: Linkedin },
               { label: "GitHub", href: ORIGOFORM_CONFIG.socials.github, Icon: Github },
@@ -875,8 +989,8 @@ export function StartProjectForm({
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[36px] text-caption font-medium hover:text-[var(--accent)] transition-colors"
-                style={{ color: "var(--text-secondary)" }}
+                className="inline-flex items-center gap-1.5 min-h-[36px] text-caption font-medium hover:text-[var(--of-accent)] transition-colors"
+                style={{ color: "var(--of-ink-2)" }}
               >
                 <Icon size={13} aria-hidden="true" />
                 {label}

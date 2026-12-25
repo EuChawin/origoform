@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Services & Pricing",
   description:
     "Clean landing pages, personal portfolios, small business websites, and quick website refreshes by Origoform. Transparent starter pricing in THB and USD.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

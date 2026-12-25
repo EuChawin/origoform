@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { OrigoLogoMark } from "@/components/brand/OrigoLogo";
 import { ORIGOFORM_CONFIG } from "@/lib/data/origoform";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
@@ -12,71 +14,79 @@ export function FounderSpotlightSection() {
 
   return (
     <section
-      className="section-padding border-t"
-      style={{ borderColor: "var(--border)" }}
+      className="section-padding border-b"
+      style={{
+        background: "var(--of-bg)",
+        borderColor: "var(--of-border)",
+      }}
     >
       <div className="container-main">
         <div
-          className="rounded-2xl border p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center"
+          className="border grid grid-cols-1 lg:grid-cols-12 overflow-hidden"
           style={{
-            background: "var(--bg-surface)",
-            borderColor: "var(--border)",
-            boxShadow: "var(--shadow-sm)",
+            background: "var(--of-surface)",
+            borderColor: "var(--of-border-strong)",
           }}
         >
-          <div className="md:col-span-4">
+          {/* Real portrait replacing the blank box */}
+          <div
+            className="lg:col-span-4 relative min-h-[320px] lg:min-h-[380px] border-b lg:border-b-0 lg:border-r"
+            style={{ borderColor: "var(--of-border)" }}
+          >
+            <Image
+              src="/images/founder-chawin.webp"
+              alt={
+                lang === "th"
+                  ? `${ORIGOFORM_CONFIG.founderNameTh} — ผู้ก่อตั้ง Origoform`
+                  : `${ORIGOFORM_CONFIG.founderName} — Founder of Origoform`
+              }
+              fill
+              sizes="(max-width: 1024px) 100vw, 33vw"
+              className="object-cover object-top"
+            />
             <div
-              className="rounded-2xl border p-7 flex flex-col justify-between aspect-[4/3] md:aspect-[4/4] max-w-[300px]"
+              className="absolute inset-x-0 bottom-0 px-5 py-4 flex items-center justify-between gap-2"
               style={{
-                background: "var(--bg)",
-                borderColor: "var(--border)",
+                background: "linear-gradient(to top, rgba(9,12,18,0.88), transparent)",
               }}
             >
-              <span
-                className="font-mono text-[11px] uppercase tracking-[0.14em]"
-                style={{ color: "var(--accent)" }}
-              >
-                Origo + Form
-              </span>
               <div>
-                <p
-                  className="font-serif text-[2rem] leading-tight mb-1.5"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {lang === "th" ? ORIGOFORM_CONFIG.founderNameTh : ORIGOFORM_CONFIG.founderName}
-                </p>
-                <p className="text-caption" style={{ color: "var(--text-tertiary)" }}>
+                <p className="font-display font-bold text-base text-white leading-tight">
                   {lang === "th"
-                    ? "ผู้ก่อตั้ง · วิศวกรรมคอมพิวเตอร์ สจล. (KMITL)"
-                    : "Founder · Computer Engineering, KMITL"}
+                    ? ORIGOFORM_CONFIG.founderNameTh
+                    : ORIGOFORM_CONFIG.founderName}
+                </p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-300">
+                  {lang === "th" ? "ผู้ก่อตั้ง · วิศวกรรมคอมพิวเตอร์" : "Founder · Lead Engineer"}
                 </p>
               </div>
+              <OrigoLogoMark size={22} inkColor="#F8FAFC" accentColor="#3B82F6" />
             </div>
           </div>
 
-          <div className="md:col-span-8">
+          <div className="lg:col-span-8 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
             <p className="section-label mb-3">{t.label}</p>
             <h2
-              className="font-serif text-h2 leading-tight mb-4"
-              style={{ color: "var(--text-primary)" }}
+              className="font-display font-bold text-h2 leading-tight tracking-tight mb-4"
+              style={{ color: "var(--of-ink)" }}
             >
               {t.headline}
             </h2>
             <p
               className="text-body-lg leading-relaxed mb-4 max-w-2xl"
-              style={{ color: "var(--text-secondary)" }}
+              style={{ color: "var(--of-ink-2)" }}
             >
               {t.p1}
             </p>
             <p
               className="text-body leading-relaxed mb-8 max-w-2xl"
-              style={{ color: "var(--text-secondary)" }}
+              style={{ color: "var(--of-ink-2)" }}
             >
               {t.p2}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <Link href="/about" className="btn-primary">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/about" className="btn-dark">
                 {t.primaryCta}
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>

@@ -9,6 +9,8 @@ export interface OrigoDemo {
   name: string;
   route: string;
   startUrl: string;
+  startingThb: string;
+  startingUsd: string;
   coverImage?: string;
   palette: Array<{ name: string; hex: string }>;
   typography: string;
@@ -34,7 +36,9 @@ export const ORIGO_DEMOS: OrigoDemo[] = [
     name: "Morrow Café",
     route: "/demos/morrow-cafe",
     startUrl: "/start?service=business-websites&demo=morrow-cafe",
-    coverImage: "/images/demos/morrow/hero.jpg",
+    startingThb: "฿12,000",
+    startingUsd: "$600",
+    coverImage: "/images/demos/morrow/hero.webp",
     palette: [
       { name: "Warm Oat", hex: "#F7F3EC" },
       { name: "Stone", hex: "#EBE4D8" },
@@ -74,7 +78,9 @@ export const ORIGO_DEMOS: OrigoDemo[] = [
     name: "Maison Aura",
     route: "/demos/maison-aura",
     startUrl: "/start?service=business-websites&demo=maison-aura",
-    coverImage: "/images/demos/aura/hero.jpg",
+    startingThb: "฿12,000",
+    startingUsd: "$600",
+    coverImage: "/images/demos/aura/hero.webp",
     palette: [
       { name: "Soft Beige", hex: "#F7F3EE" },
       { name: "Sand", hex: "#ECE5DC" },
@@ -114,7 +120,9 @@ export const ORIGO_DEMOS: OrigoDemo[] = [
     name: "FORMA Studio",
     route: "/demos/forma-studio",
     startUrl: "/start?service=business-websites&demo=forma-studio",
-    coverImage: "/images/demos/forma/hero.jpg",
+    startingThb: "฿12,000",
+    startingUsd: "$600",
+    coverImage: "/images/demos/forma/hero.webp",
     palette: [
       { name: "Alabaster", hex: "#F6F6F3" },
       { name: "Concrete", hex: "#E7E7E2" },
@@ -154,6 +162,8 @@ export const ORIGO_DEMOS: OrigoDemo[] = [
     name: "Kestrel",
     route: "/demos/kestrel",
     startUrl: "/start?service=landing-pages&demo=kestrel",
+    startingThb: "฿4,500",
+    startingUsd: "$250",
     palette: [
       { name: "Ice Alabaster", hex: "#F8FAFC" },
       { name: "Slate Mist", hex: "#E2E8F0" },

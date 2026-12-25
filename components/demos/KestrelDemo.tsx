@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Activity,
   ArrowRight,
@@ -499,13 +500,21 @@ export function KestrelDemo() {
                 <p className="text-sm text-slate-300">
                   Simulated waitlist receipt for <span className="font-mono text-blue-200">{email}</span> (team size: {teamSize}). No data was transmitted.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => { setSubmitted(false); setEmail(""); }}
-                  className="mt-4 text-xs font-medium text-blue-300 underline underline-offset-4"
-                >
-                  Reset demo form
-                </button>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => { setSubmitted(false); setEmail(""); }}
+                    className="text-xs font-medium text-blue-300 underline underline-offset-4"
+                  >
+                    Reset demo form
+                  </button>
+                  <Link
+                    href="/start?service=landing-pages&demo=kestrel"
+                    className="text-xs font-semibold px-3 py-1.5 bg-[#1D4ED8] text-white hover:bg-[#2563EB]"
+                  >
+                    Want a launch page like this? →
+                  </Link>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleWaitlist} className="space-y-3 text-left">

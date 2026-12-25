@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { ORIGO_DEMOS, getDemoCopy, type DemoCategory } from "@/lib/data/demos";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { useCurrency } from "@/lib/i18n/CurrencyProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ function KestrelPreviewThumbnail() {
     <div
       className="w-full h-full flex flex-col justify-between p-6 md:p-8"
       style={{
-        background: "linear-gradient(145deg, #0B1120 0%, #111C35 60%, #162647 100%)",
+        background: "linear-gradient(145deg, #090C12 0%, #111D38 65%, #172B54 100%)",
         color: "#F8FAFC",
       }}
     >
@@ -23,7 +24,7 @@ function KestrelPreviewThumbnail() {
           <span className="w-2 h-2 rounded-full bg-blue-400" />
           kestrel.app / workspace
         </span>
-        <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/20">
+        <span className="px-2 py-0.5 border border-blue-400/30 bg-blue-500/20 text-blue-200">
           LIVE PREVIEW
         </span>
       </div>
@@ -36,18 +37,18 @@ function KestrelPreviewThumbnail() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl p-3.5 border border-white/10 bg-white/[0.05]"
+            className="p-3.5 border border-white/15 bg-white/[0.05]"
           >
-            <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-1">
+            <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
               {stat.label}
             </p>
-            <p className="text-xl font-semibold text-white tabular-nums">{stat.value}</p>
+            <p className="font-display text-xl font-bold text-white tabular-nums">{stat.value}</p>
             <p className="text-[11px] text-blue-300 font-mono mt-0.5">{stat.delta}</p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 space-y-2.5">
+      <div className="border border-white/15 bg-white/[0.04] p-4 space-y-2.5">
         {[
           { name: "Northstar Logistics", pct: "88%", status: "Healthy" },
           { name: "Siam Cloud Retail", pct: "72%", status: "Watching" },
@@ -55,8 +56,8 @@ function KestrelPreviewThumbnail() {
         ].map((row) => (
           <div key={row.name} className="flex items-center justify-between gap-3 text-xs">
             <span className="text-slate-200 font-medium truncate">{row.name}</span>
-            <div className="hidden sm:block flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden max-w-[140px]">
-              <div className="h-full rounded-full bg-blue-500" style={{ width: row.pct }} />
+            <div className="hidden sm:block flex-1 h-1.5 bg-white/10 overflow-hidden max-w-[140px]">
+              <div className="h-full bg-blue-500" style={{ width: row.pct }} />
             </div>
             <span className="font-mono text-[11px] text-blue-300 shrink-0">{row.status}</span>
           </div>
@@ -68,84 +69,106 @@ function KestrelPreviewThumbnail() {
 
 export function DemosShowcaseContent() {
   const { lang } = useLanguage();
+  const { currency, marketCurrency } = useCurrency();
   const t = getTranslations(lang).demos;
   const [filter, setFilter] = useState<"all" | DemoCategory>("all");
 
   const visibleDemos =
     filter === "all" ? ORIGO_DEMOS : ORIGO_DEMOS.filter((d) => d.category === filter);
 
+  const formatStartPrice = (thb: string, usd: string) => {
+    if (currency === "THB") return `${thb}+`;
+    if (currency === "USD") return `${usd}+`;
+    return `${thb} · ${usd}`;
+  };
+
   return (
     <div className="section-padding">
       <div className="container-main">
         <p className="section-label mb-3">{t.label}</p>
         <h1
-          className="font-serif text-[2.25rem] sm:text-[3rem] lg:text-display leading-[1.08] mb-5"
-          style={{ color: "var(--text-primary)" }}
+          className="font-display font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] leading-[1.06] tracking-[-0.03em] mb-4"
+          style={{ color: "var(--of-ink)" }}
         >
           {t.title}
         </h1>
         <p
           className="text-body-lg mb-3 max-w-2xl leading-relaxed"
-          style={{ color: "var(--text-secondary)" }}
+          style={{ color: "var(--of-ink-2)" }}
         >
           {t.subtitle}
         </p>
-        <p className="text-caption mb-10 max-w-2xl" style={{ color: "var(--text-tertiary)" }}>
+        <p
+          className="text-caption font-mono mb-8 max-w-2xl"
+          style={{ color: "var(--of-ink-3)" }}
+        >
           {t.disclaimer}
         </p>
 
+        {/* Responsive filter tabs with subtle right-edge scroll fade on mobile */}
         <div
-          className="flex flex-nowrap overflow-x-auto md:flex-wrap gap-2 mb-10 pb-4 border-b"
-          style={{ borderColor: "var(--border)" }}
-          role="group"
-          aria-label="Filter demonstrations"
+          className="relative mb-10 border-b pb-4"
+          style={{ borderColor: "var(--of-border)" }}
         >
-          {(
-            [
-              { id: "all", label: t.filters.all },
-              { id: "cafe", label: t.filters.cafe },
-              { id: "salon", label: t.filters.salon },
-              { id: "service", label: t.filters.service },
-              { id: "saas", label: lang === "th" ? "SaaS และเทคโนโลยี" : "SaaS & Tech" },
-            ] as const
-          ).map((tab) => {
-            const active = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(tab.id)}
-                className={cn(
-                  "px-4 min-h-[40px] rounded-full text-body-sm font-medium border transition-colors whitespace-nowrap shrink-0",
-                  active
-                    ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
-                    : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--text-primary)]"
-                )}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter demonstrations"
+          >
+            {(
+              [
+                { id: "all", label: t.filters.all },
+                { id: "cafe", label: t.filters.cafe },
+                { id: "salon", label: t.filters.salon },
+                { id: "service", label: t.filters.service },
+                { id: "saas", label: lang === "th" ? "SaaS และเทคโนโลยี" : "SaaS & Tech" },
+              ] as const
+            ).map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(tab.id)}
+                  className={cn(
+                    "px-3.5 min-h-[40px] text-xs font-mono font-semibold border transition-colors whitespace-nowrap shrink-0",
+                    active
+                      ? "text-white"
+                      : "hover:border-[var(--of-accent)] hover:text-[var(--of-accent)]"
+                  )}
+                  style={{
+                    backgroundColor: active ? "var(--of-ink)" : "var(--of-surface)",
+                    borderColor: active ? "var(--of-ink)" : "var(--of-border)",
+                    color: active ? "var(--of-bg)" : "var(--of-ink-2)",
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="space-y-8 mb-20">
+        {/* Architectural stacked specimens */}
+        <div className="space-y-8 mb-16">
           {visibleDemos.map((demo) => {
             const copy = getDemoCopy(demo, lang);
             return (
               <article
                 key={demo.slug}
-                className="group rounded-2xl border overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 hover:shadow-lg hover:border-[var(--accent)]/40"
+                className="group border overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-colors hover:border-[var(--of-accent)]"
                 style={{
-                  background: "var(--bg-surface)",
-                  borderColor: "var(--border)",
-                  boxShadow: "var(--shadow-sm)",
+                  background: "var(--of-surface)",
+                  borderColor: "var(--of-border-strong)",
                 }}
               >
-                <Link
-                  href={demo.route}
-                  className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] overflow-hidden block"
-                  style={{ background: "var(--bg-surface-2)" }}
+                <div
+                  className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] overflow-hidden border-b lg:border-b-0 lg:border-r"
+                  style={{
+                    background: "var(--of-surface-2)",
+                    borderColor: "var(--of-border)",
+                  }}
                 >
                   {demo.coverImage ? (
                     <Image
@@ -153,88 +176,100 @@ export function DemosShowcaseContent() {
                       alt={`${demo.name} — ${copy.categoryLabel}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover transition-transform duration-500 ease-apple group-hover:scale-105"
+                      className={cn(
+                        "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                        demo.slug === "morrow-cafe" ? "object-[center_65%]" : "object-center"
+                      )}
                     />
                   ) : (
                     <KestrelPreviewThumbnail />
                   )}
                   <div
-                    className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-wider backdrop-blur-md"
+                    className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.1em] font-semibold"
                     style={{
-                      backgroundColor: "rgba(20, 20, 19, 0.72)",
-                      color: "#F4F2EC",
+                      backgroundColor: "rgba(9, 12, 18, 0.86)",
+                      color: "#F8FAFC",
                     }}
                   >
                     <span>{demo.number}</span>
-                    <span className="opacity-40">·</span>
+                    <span className="opacity-40">/</span>
                     <span>{t.conceptBadge}</span>
                   </div>
-                </Link>
+                </div>
 
-                <div className="lg:col-span-5 p-7 md:p-9 flex flex-col justify-between">
+                <div className="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="badge badge-accent text-[10px]">
+                      <span className="of-badge of-badge-accent">
                         {copy.categoryLabel}
                       </span>
-                      <span className="text-[11px] font-mono" style={{ color: "var(--text-tertiary)" }}>
-                        {demo.typography}
+                      <span
+                        className="font-mono text-[11px] font-semibold tabular-nums"
+                        style={{ color: "var(--of-ink-2)" }}
+                      >
+                        {lang === "th" ? "เริ่มต้น " : "From "}
+                        {formatStartPrice(demo.startingThb, demo.startingUsd)}
                       </span>
                     </div>
 
                     <h2
-                      className="font-serif text-h2 leading-tight mb-2.5"
-                      style={{ color: "var(--text-primary)" }}
+                      className="font-display font-bold text-h2 leading-tight mb-2"
+                      style={{ color: "var(--of-ink)" }}
                     >
                       {demo.name}
                     </h2>
 
                     <p
-                      className="text-body-sm font-medium mb-3"
-                      style={{ color: "var(--text-primary)" }}
+                      className="text-body-sm font-semibold mb-2.5"
+                      style={{ color: "var(--of-ink)" }}
                     >
                       {copy.tagline}
                     </p>
 
                     <p
                       className="text-body-sm leading-relaxed mb-5"
-                      style={{ color: "var(--text-secondary)" }}
+                      style={{ color: "var(--of-ink-2)" }}
                     >
                       {copy.description}
                     </p>
 
-                    <div className="flex items-center gap-2 mb-5">
-                      <span
-                        className="text-[11px] uppercase tracking-wider mr-1"
-                        style={{ color: "var(--text-tertiary)" }}
-                      >
-                        {t.paletteLabel}
-                      </span>
-                      {demo.palette.map((swatch) => (
+                    <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b" style={{ borderColor: "var(--of-border)" }}>
+                      <div className="flex items-center gap-1.5">
                         <span
-                          key={swatch.hex}
-                          title={`${swatch.name} (${swatch.hex})`}
-                          className="w-5 h-5 rounded-full border shrink-0"
-                          style={{
-                            backgroundColor: swatch.hex,
-                            borderColor: "var(--border)",
-                          }}
-                        />
-                      ))}
+                          className="font-mono text-[10px] uppercase tracking-wider mr-1"
+                          style={{ color: "var(--of-ink-3)" }}
+                        >
+                          {t.paletteLabel}
+                        </span>
+                        {demo.palette.map((swatch) => (
+                          <span
+                            key={swatch.hex}
+                            title={`${swatch.name} (${swatch.hex})`}
+                            className="w-4 h-4 border shrink-0"
+                            style={{
+                              backgroundColor: swatch.hex,
+                              borderColor: "var(--of-border-strong)",
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <span className="font-mono text-[10px]" style={{ color: "var(--of-ink-3)" }}>
+                        {demo.typography}
+                      </span>
                     </div>
 
-                    <ul className="space-y-2 mb-7">
+                    <ul className="space-y-2 mb-6">
                       {copy.highlights.map((item) => (
                         <li
                           key={item}
                           className="flex items-start gap-2 text-body-sm"
-                          style={{ color: "var(--text-secondary)" }}
+                          style={{ color: "var(--of-ink-2)" }}
                         >
                           <Check
                             size={14}
                             aria-hidden="true"
                             className="mt-1 shrink-0"
-                            style={{ color: "var(--accent)" }}
+                            style={{ color: "var(--of-accent)" }}
                           />
                           <span>{item}</span>
                         </li>
@@ -244,13 +279,16 @@ export function DemosShowcaseContent() {
 
                   <div
                     className="flex flex-wrap items-center gap-3 pt-5 border-t"
-                    style={{ borderColor: "var(--border)" }}
+                    style={{ borderColor: "var(--of-border)" }}
                   >
-                    <Link href={demo.route} className="btn-primary text-sm min-h-[44px]">
+                    <Link href={demo.route} className="btn-primary text-sm">
                       {t.openDemo}
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
-                    <Link href={demo.startUrl} className="btn-ghost text-sm min-h-[44px]">
+                    <Link
+                      href={`${demo.startUrl}&currency=${marketCurrency.toLowerCase()}`}
+                      className="btn-ghost text-sm"
+                    >
                       {t.requestSimilar}
                     </Link>
                   </div>
@@ -261,17 +299,20 @@ export function DemosShowcaseContent() {
         </div>
 
         <div
-          className="rounded-2xl border p-8 md:p-12 text-center"
-          style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
+          className="border p-8 md:p-12 text-center"
+          style={{
+            background: "#0B0F17",
+            borderColor: "#242E42",
+            color: "#F1F5F9",
+          }}
         >
-          <p className="section-label mb-3">{t.ctaLabel}</p>
-          <h2 className="font-serif text-h2 mb-3" style={{ color: "var(--text-primary)" }}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-blue-400 mb-3">
+            {t.ctaLabel}
+          </p>
+          <h2 className="font-display font-bold text-h2 text-white mb-3">
             {t.ctaHeading}
           </h2>
-          <p
-            className="text-body mb-7 max-w-lg mx-auto"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="text-body mb-7 max-w-lg mx-auto text-slate-300">
             {t.ctaBody}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -279,7 +320,10 @@ export function DemosShowcaseContent() {
               {t.ctaPrimary}
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
-            <Link href="/services" className="btn-ghost">
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-[3px] font-semibold text-sm border border-slate-700 text-slate-100 hover:border-blue-400 hover:text-white transition-colors"
+            >
               {t.ctaSecondary}
             </Link>
           </div>

@@ -286,7 +286,7 @@ export function MaisonAuraDemo() {
       {/* Full-Bleed Sanctuary Hero */}
       <section id="top" className="relative h-[540px] sm:h-[600px] md:h-[660px] w-full overflow-hidden">
         <Image
-          src="/images/demos/aura/hero.jpg"
+          src="/images/demos/aura/hero.webp"
           alt="Maison Aura luxury head spa sanctuary"
           fill
           priority
@@ -503,7 +503,7 @@ export function MaisonAuraDemo() {
               style={{ borderColor: "#E0D7CC" }}
             >
               <Image
-                src="/images/demos/aura/ritual.jpg"
+                src="/images/demos/aura/ritual.webp"
                 alt="Botanical head spa treatment essentials"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -520,7 +520,7 @@ export function MaisonAuraDemo() {
               style={{ borderColor: "#E0D7CC" }}
             >
               <Image
-                src="/images/demos/aura/lounge.jpg"
+                src="/images/demos/aura/lounge.webp"
                 alt="Maison Aura styling lounge"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -830,7 +830,14 @@ export function MaisonAuraDemo() {
                     Submit Booking Enquiry (Demo)
                   </button>
                   <p className="text-[11px] text-center" style={{ color: "#6B5644" }}>
-                    Simulated concept form — no live reservation or payment is processed.
+                    Simulated concept form — no live reservation or payment is processed.{" "}
+                    <Link
+                      href="/start?service=business-websites&demo=maison-aura"
+                      className="underline underline-offset-2 font-semibold"
+                      style={{ color: "#1D4ED8" }}
+                    >
+                      Want a real site like this? →
+                    </Link>
                   </p>
                 </form>
               )}
