@@ -4,10 +4,10 @@ export const ORIGOFORM_CONFIG = {
   founderNameTh: "ชวิน ไพรเขียว",
   founderRole: "Founder & Lead Engineer · Computer Engineering, KMITL",
   siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://origoform.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://origoform.com"
   ).replace(/\/+$/, ""),
   portfolioUrl: (
-    process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://euchawin.vercel.app"
+    process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://portfolio.euchawin.workers.dev"
   ).replace(/\/+$/, ""),
   tagline:
     "Web & product engineering studio built from first principles — fixed scope, fast delivery, and 100% code ownership.",
@@ -355,7 +355,7 @@ export const INQUIRY_TIMELINES = [
 ] as const;
 
 export const INQUIRY_SOURCES = [
-  "Founder Portfolio (euchawin.vercel.app)",
+  "Founder Portfolio (portfolio.euchawin.workers.dev)",
   "LinkedIn",
   "Instagram / TikTok",
   "GitHub",

@@ -49,12 +49,21 @@ export const metadata: Metadata = {
     title: "Origoform — Web & Product Engineering Studio",
     description:
       "Custom websites and product launches engineered cleanly in 1–3 weeks. Fixed scope, live demos, and 100% code ownership.",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Origoform — Web & Product Engineering Studio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Origoform — Web & Product Engineering Studio",
     description:
       "Custom websites and product launches engineered cleanly in 1–3 weeks. Fixed scope, live demos, and 100% code ownership.",
+    images: ["/opengraph-image.png"],
   },
   robots: {
     index: true,
