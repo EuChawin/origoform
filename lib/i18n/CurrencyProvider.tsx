@@ -25,15 +25,15 @@ interface CurrencyContextValue {
 }
 
 const CurrencyContext = createContext<CurrencyContextValue>({
-  currency: "USD",
-  marketCurrency: "USD",
+  currency: "THB",
+  marketCurrency: "THB",
   setCurrency: () => {},
   setMarketCurrency: () => {},
 });
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const { lang, mounted } = useLanguage();
-  const [currency, setCurrencyState] = useState<CurrencyMode>("USD");
+  const [currency, setCurrencyState] = useState<CurrencyMode>("THB");
   const [manualOverride, setManualOverride] = useState(false);
 
   useEffect(() => {

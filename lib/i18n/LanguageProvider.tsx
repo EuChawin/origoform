@@ -22,14 +22,14 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  lang: "en",
+  lang: "th",
   setLang: () => {},
   toggleLang: () => {},
   mounted: false,
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Locale>("en");
+  const [lang, setLangState] = useState<Locale>("th");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -39,9 +39,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (saved === "en" || saved === "th") {
         setLangState(saved);
         document.documentElement.lang = saved;
+      } else {
+        document.documentElement.lang = "th";
       }
     } catch {
-      // localStorage unavailable
+      document.documentElement.lang = "th";
     }
   }, []);
 
