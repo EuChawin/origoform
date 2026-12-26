@@ -57,7 +57,7 @@ export function FounderSpotlightSection() {
                     : ORIGOFORM_CONFIG.founderName}
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-300">
-                  {lang === "th" ? "ผู้ก่อตั้ง · วิศวกรรมคอมพิวเตอร์" : "Founder · Lead Engineer"}
+                  {lang === "th" ? "ผู้ก่อตั้ง · วิศวกรผู้พัฒนา" : "Founder · Lead Engineer"}
                 </p>
               </div>
               <OrigoLogoMark size={22} inkColor="#F8FAFC" accentColor="#3B82F6" />

@@ -135,7 +135,7 @@ export function Footer() {
                     className="inline-block py-1.5 text-body-sm transition-colors hover:text-[var(--of-accent)]"
                     style={{ color: "var(--of-ink-2)" }}
                   >
-                    {lang === "th" ? "นโยบายความเป็นส่วนตัว" : "Privacy Policy (PDPA)"}
+                    {lang === "th" ? "นโยบายความเป็นส่วนตัว (PDPA)" : "Privacy Policy (PDPA)"}
                   </Link>
                 </li>
               </ul>

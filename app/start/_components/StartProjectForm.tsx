@@ -155,6 +155,8 @@ export function StartProjectForm({
   const budgetOptions = getLocalizedBudgets(marketCurrency, lang);
   const timelineOptions = getLocalizedTimelines(lang);
   const sourceOptions = getLocalizedSources(lang);
+  const businessTypeLabel =
+    t.businessTypeOptions.find((opt) => opt.value === businessType)?.label ?? businessType;
 
   const handleMarketChange = (next: "THB" | "USD") => {
     setMarketCurrency(next);
@@ -365,7 +367,7 @@ export function StartProjectForm({
                       style={{ color: "var(--of-ink-2)" }}
                     >
                       {lang === "th"
-                        ? `กรอกล่วงหน้าแล้ว: ${businessType} + ลิงก์อ้างอิง ${matchedDemo.name}`
+                        ? `เลือกข้อมูลตั้งต้นให้แล้ว: ${businessTypeLabel} + ลิงก์อ้างอิง ${matchedDemo.name}`
                         : `Pre-filled: ${businessType} + ${matchedDemo.name} reference`}
                     </span>
                   </div>
@@ -450,7 +452,7 @@ export function StartProjectForm({
                 {preferredLanguage === "bilingual" && (
                   <p className="text-caption mt-2 font-mono" style={{ color: "var(--of-ink-3)" }}>
                     {lang === "th"
-                      ? "ระบบสลับสองภาษาไทย–อังกฤษ เป็นบริการเสริม +฿3,500 / +$150 ครับ"
+                      ? "ตัวเลือก 2 ภาษา (ไทย–อังกฤษ) เป็นบริการเสริม +฿3,500 / +$150"
                       : "Bilingual TH + EN switching is available as a +฿3,500 / +$150 add-on."}
                   </p>
                 )}
@@ -639,7 +641,7 @@ export function StartProjectForm({
                   placeholder={
                     matchedDemo
                       ? lang === "th"
-                        ? `เช่น อยากทำเว็บไซต์สไตล์ ${matchedDemo.name} สำหรับธุรกิจของฉัน ประมาณ 4–5 หน้า...`
+                        ? `เช่น อยากทำเว็บไซต์สไตล์ ${matchedDemo.name} สำหรับธุรกิจของเรา ประมาณ 4–5 หน้า...`
                         : `e.g., Looking for a site inspired by ${matchedDemo.name} for our business — around 4–5 pages...`
                       : t.summaryPlaceholder
                   }
@@ -675,7 +677,7 @@ export function StartProjectForm({
                 >
                   <span>
                     {lang === "th"
-                      ? "เพิ่มรายละเอียดเสริม (ประเภทธุรกิจ, LINE, ลิงก์อ้างอิง)"
+                      ? "กรอกข้อมูลเพิ่มเติม (ประเภทธุรกิจ, LINE, ลิงก์อ้างอิง)"
                       : "Add optional details (business type, LINE, reference URL)"}
                   </span>
                   <ChevronDown
@@ -844,17 +846,17 @@ export function StartProjectForm({
               >
                 <p className="flex items-center gap-2 font-semibold" style={{ color: "var(--of-ink)" }}>
                   <ShieldCheck size={14} aria-hidden="true" style={{ color: "var(--of-success)" }} />
-                  {lang === "th" ? "เงื่อนไขที่ชัดเจนก่อนชำระเงิน" : "Clear terms before any payment"}
+                  {lang === "th" ? "ข้อตกลงชัดเจนก่อนเริ่มชำระเงิน" : "Clear terms before any payment"}
                 </p>
                 <ul className="space-y-1 pl-5 list-disc">
                   <li>
                     {lang === "th"
-                      ? "แบ่งจ่าย 50/50 หลังอนุมัติลิงก์ตัวอย่างจริง (PromptPay / โอนธนาคาร / Wise)"
+                      ? "มัดจำ 50% เพื่อเริ่มงาน · จ่ายอีก 50% หลังตรวจลิงก์ตัวอย่างผ่าน (PromptPay / โอนธนาคาร / Wise)"
                       : "50% deposit to start · 50% after live preview approval (PromptPay / Bank / Wise)"}
                   </li>
                   <li>
                     {lang === "th"
-                      ? "รวมรอบแก้ไข 2 รอบ · เป็นเจ้าของโดเมนและโค้ด GitHub 100%"
+                      ? "รวมรอบแก้ไข 2 รอบ · เป็นเจ้าของโดเมนและโค้ดบน GitHub 100%"
                       : "2 revision rounds included · 100% GitHub & domain ownership"}
                   </li>
                   <li>
@@ -868,7 +870,7 @@ export function StartProjectForm({
               {hasValidationErrors && (
                 <p role="alert" className="text-body-sm text-red-700 dark:text-red-400">
                   {lang === "th"
-                    ? "กรุณาตรวจสอบช่องที่เน้นสีแดงด้านบนก่อนส่งข้อมูลครับ"
+                    ? "กรุณาตรวจสอบข้อมูลในช่องที่เน้นสีแดงด้านบนก่อนส่ง"
                     : "Please check the highlighted required fields above."}
                 </p>
               )}
@@ -896,7 +898,7 @@ export function StartProjectForm({
               <p className="text-caption text-center" style={{ color: "var(--of-ink-3)" }}>
                 {lang === "th" ? (
                   <>
-                    ข้อมูลของคุณถูกเก็บรักษาเพื่อใช้ติดต่อกลับเรื่องโปรเจกต์เท่านั้น ไม่ขายต่อหรือส่งโฆษณา อ่านรายละเอียดได้ใน{" "}
+                    ข้อมูลของคุณถูกเก็บรักษาเพื่อใช้ติดต่อกลับเรื่องโปรเจกต์เท่านั้น ไม่ขายต่อหรือส่งโฆษณา อ่านเพิ่มเติมใน{" "}
                     <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--of-accent)]">
                       นโยบายความเป็นส่วนตัว (PDPA)
                     </Link>
@@ -978,7 +980,7 @@ export function StartProjectForm({
               <span>{copied ? t.copied : t.copyEmail}</span>
             </button>
             <span className="sr-only" aria-live="polite">
-              {copied ? (lang === "th" ? "คัดลอกอีเมลแล้ว" : "Email address copied") : ""}
+              {copied ? (lang === "th" ? "คัดลอกอีเมลเรียบร้อยแล้ว" : "Email address copied") : ""}
             </span>
           </div>
 

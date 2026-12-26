@@ -153,7 +153,7 @@ export function OrigoHero() {
               {/* Interactive switcher tabs */}
               <div
                 role="tablist"
-                aria-label={lang === "th" ? "เลือกเว็บตัวอย่าง" : "Select concept demo preview"}
+                aria-label={lang === "th" ? "เลือกดูเว็บตัวอย่าง" : "Select concept demo preview"}
                 className="grid grid-cols-2 sm:grid-cols-4 border-b"
                 style={{ borderColor: "var(--of-border)" }}
               >
@@ -254,7 +254,7 @@ export function OrigoHero() {
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-semibold bg-white text-[#0B0F17] shrink-0">
-                    {lang === "th" ? "เปิดดู" : "Open"}
+                    {lang === "th" ? "เปิดดูเว็บ" : "Open"}
                     <ArrowUpRight size={12} aria-hidden="true" />
                   </span>
                 </div>
@@ -271,7 +271,7 @@ export function OrigoHero() {
               >
                 <span className="truncate">
                   {lang === "th"
-                    ? "แบรนด์สมมติ · ทดลองกดใช้งานได้จริง"
+                    ? "แบรนด์สมมติ · ลองกดใช้งานได้จริง"
                     : "Fictional concept brand · Fully interactive"}
                 </span>
                 <Link
@@ -279,7 +279,7 @@ export function OrigoHero() {
                   className="font-semibold shrink-0 hover:underline"
                   style={{ color: "var(--of-accent)" }}
                 >
-                  {lang === "th" ? "ทั้งหมด 4 →" : "All 4 →"}
+                  {lang === "th" ? "ดูครบทั้ง 4 เว็บ →" : "All 4 →"}
                 </Link>
               </div>
             </div>

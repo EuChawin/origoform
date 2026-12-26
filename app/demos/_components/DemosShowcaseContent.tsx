@@ -113,7 +113,7 @@ export function DemosShowcaseContent() {
           <div
             className="flex flex-wrap gap-2"
             role="group"
-            aria-label="Filter demonstrations"
+            aria-label={lang === "th" ? "กรองประเภทเว็บตัวอย่าง" : "Filter demonstrations"}
           >
             {(
               [

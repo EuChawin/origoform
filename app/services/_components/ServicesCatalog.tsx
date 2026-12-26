@@ -304,7 +304,7 @@ export function ServicesCatalog() {
           <div className="max-w-2xl">
             <span className="of-badge of-badge-accent mb-3">
               {lang === "th"
-                ? "รับจำนวนจำกัด · เสนอราคาตามโปรเจกต์"
+                ? "รับจำนวนจำกัด · ประเมินราคาตามสโคป"
                 : "Limited Inquiry Slots · Custom Scope"}
             </span>
             <h2 className="font-display font-bold text-h2 mb-2.5" style={{ color: "var(--of-ink)" }}>
@@ -317,7 +317,7 @@ export function ServicesCatalog() {
               style={{ color: "var(--of-ink-2)" }}
             >
               {lang === "th"
-                ? "นอกจากเว็บไซต์ธุรกิจ เรายังเปิดรับปรึกษาและสร้างต้นแบบเว็บแอปขนาดเล็ก แดชบอร์ด หรือระบบอัตโนมัติเชื่อม API / AI เป็นกรณีพิเศษตามคิวว่าง โดยอ้างอิงพื้นฐานวิศวกรรมคอมพิวเตอร์และงาน ML ที่ทำจริง"
+                ? "นอกจากเว็บไซต์ธุรกิจ เรายังรับปรึกษาและพัฒนาเว็บแอปขนาดเล็ก แดชบอร์ดภายใน หรือระบบอัตโนมัติเชื่อม API / AI เป็นรายโปรเจกต์ตามคิวว่าง โดยอ้างอิงพื้นฐานวิศวกรรมคอมพิวเตอร์และงาน ML ที่ทำจริง"
                 : "Beyond marketing websites, Origoform occasionally takes on small custom web apps, internal dashboards, or API/AI workflow prototypes — scoped individually based on availability."}
             </p>
           </div>
@@ -325,7 +325,7 @@ export function ServicesCatalog() {
             href={`/start?service=other&currency=${marketCurrency.toLowerCase()}`}
             className="btn-ghost whitespace-nowrap shrink-0 self-start lg:self-center"
           >
-            {lang === "th" ? "คุยรายละเอียดโปรเจกต์" : "Discuss a Prototype"}
+            {lang === "th" ? "ปรึกษาโปรเจกต์เฉพาะทาง" : "Discuss a Prototype"}
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>

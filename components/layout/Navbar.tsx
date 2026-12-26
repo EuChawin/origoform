@@ -121,7 +121,7 @@ export function Navbar() {
                 style={{ color: "var(--of-ink-2)" }}
               >
                 <ArrowLeft size={14} aria-hidden="true" />
-                <span>{lang === "th" ? "กลับไปหน้าบริการ" : "Back to Services"}</span>
+                <span>{lang === "th" ? "กลับหน้าบริการ" : "Back to Services"}</span>
               </Link>
               <LanguageToggle />
               <ThemeToggle />
@@ -210,7 +210,7 @@ export function Navbar() {
           id="origoform-mobile-menu"
           role="dialog"
           aria-modal="true"
-          aria-label={lang === "th" ? "เมนูนำทาง Origoform" : "Origoform navigation menu"}
+          aria-label={lang === "th" ? "เมนูหลัก Origoform" : "Origoform navigation menu"}
           className="fixed inset-0 z-50 overflow-y-auto lg:hidden"
           style={{ background: "var(--of-bg)" }}
         >
@@ -292,7 +292,7 @@ export function Navbar() {
                   {ORIGOFORM_CONFIG.email}
                 </a>
                 <Link href="/privacy" className="hover:text-[var(--of-accent)]">
-                  {lang === "th" ? "ความเป็นส่วนตัว" : "Privacy"}
+                  {lang === "th" ? "ความเป็นส่วนตัว (PDPA)" : "Privacy"}
                 </Link>
               </div>
             </div>

@@ -42,7 +42,7 @@ export function AboutContent() {
                   ORIGOFORM
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.1em] mt-1" style={{ color: "var(--of-ink-3)" }}>
-                  Origin Axis Mark · Bangkok
+                  {lang === "th" ? "สัญลักษณ์ Origin Axis · กรุงเทพฯ" : "Origin Axis Mark · Bangkok"}
                 </p>
               </div>
             </div>

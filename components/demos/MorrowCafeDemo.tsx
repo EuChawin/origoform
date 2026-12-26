@@ -72,52 +72,52 @@ const COPY = {
   },
   th: {
     nav: [
-      { href: "#story", label: "เรื่องราว" },
+      { href: "#story", label: "เกี่ยวกับร้าน" },
       { href: "#menu", label: "เมนู" },
       { href: "#gallery", label: "บรรยากาศ" },
-      { href: "#visit", label: "การเดินทาง" },
+      { href: "#visit", label: "พิกัดร้าน" },
     ],
-    badge: "สเปเชียลตี้คอฟฟี่และเบเกอรี่ · อารีย์ กรุงเทพฯ",
-    heroTitleBefore: "เช้าที่เรียบง่าย กับกาแฟคั่วสด",
-    heroTitleAccent: "ทุกวัน",
+    badge: "กาแฟสเปเชียลตี้ & เบเกอรี่ · อารีย์ กรุงเทพฯ",
+    heroTitleBefore: "เช้าไม่เร่งรีบ กับกาแฟที่คั่วอย่าง",
+    heroTitleAccent: "เรียบง่าย",
     heroDesc:
-      "เมล็ดกาแฟคั่วชุดเล็กจากเกษตรกรภาคเหนือ ดริปสดแก้วต่อแก้ว พร้อมครัวซองต์อบใหม่ทุกเช้าที่อารีย์ ซอย 4",
+      "เมล็ดกาแฟคั่วล็อตเล็กจากเกษตรกรภาคเหนือ ดริปสดแก้วต่อแก้ว เสิร์ฟคู่ครัวซองต์และขนมอบใหม่ทุกเช้า ในอารีย์ซอย 4",
     heroCtaMenu: "ดูเมนูทั้งหมด",
     heroCtaLine: "ทักแชต LINE",
     storyLabel: "เรื่องราวของเรา",
-    storyTitle: "พื้นที่พักใจกลางซอยอารีย์ กับกาแฟที่ตั้งใจชง",
+    storyTitle: "กาแฟแก้วที่ตั้งใจชง กับความเรียบง่ายกลางซอยอารีย์",
     storyP1:
-      "Morrow เกิดจากความตั้งใจง่าย ๆ คืออยากสร้างบาร์กาแฟที่เงียบสงบ คัดเมล็ดกาแฟโดยตรงจากไร่เล็ก ๆ ในเชียงรายและน่าน และอบครัวซองต์สดใหม่ก่อนที่ย่านอารีย์จะเริ่มคึกคัก",
+      "Morrow เริ่มจากความตั้งใจเรียบง่าย อยากให้ที่นี่เป็นบาร์กาแฟบรรยากาศสงบ คัดเมล็ดตรงจากเกษตรกรรายย่อยในเชียงรายและน่าน และอบครัวซองต์หอม ๆ เสร็จทันก่อนที่ซอยอารีย์จะเริ่มคึกคักในแต่ละเช้า",
     storyP2:
-      "ไม่ว่าจะแวะซื้ออเมริกาโน่เย็นก่อนเดินไป BTS อารีย์ หรือนั่งชิลล์จิบกาแฟดริปในเช้าวันอาทิตย์ ทุกโต๊ะจะได้รับแสงธรรมชาติอุ่น ๆ และการดูแลแบบสบาย ๆ ไม่เร่งรีบ",
+      "ไม่ว่าจะแวะรับอเมริกาโน่เย็นก่อนเดินไป BTS อารีย์ หรืออยากนั่งจิบกาแฟดริปช้า ๆ ในเช้าวันอาทิตย์ ที่นี่พร้อมต้อนรับด้วยแสงแดดอุ่น ๆ และจังหวะสบาย ๆ แบบไม่ต้องรีบไปไหน",
     menuLabel: "เมนูประจำวัน",
-    menuTitle: "กาแฟตามฤดูกาลและเบเกอรี่อบสด",
-    menuNote: "* ราคาเป็นเงินบาท เปลี่ยนเป็นนมโอ๊ตเพิ่ม +฿20",
+    menuTitle: "กาแฟตามฤดูกาล & ขนมอบสดใหม่ทุกเช้า",
+    menuNote: "* ราคาสุทธิ (บาท) · เปลี่ยนเป็นนมโอ๊ต +฿20",
     tabs: [
-      { id: "espresso" as MenuCategory, label: "เอสเพรสโซและซิกเนเจอร์" },
-      { id: "filter" as MenuCategory, label: "ฟิลเตอร์และมัทฉะ" },
-      { id: "bakery" as MenuCategory, label: "เบเกอรี่และบรันช์" },
+      { id: "espresso" as MenuCategory, label: "เอสเพรสโซ & ซิกเนเจอร์" },
+      { id: "filter" as MenuCategory, label: "ฟิลเตอร์ & มัทฉะ" },
+      { id: "bakery" as MenuCategory, label: "เบเกอรี่ & บรันช์" },
     ],
     galleryLabel: "บรรยากาศร้าน",
-    galleryTitle: "มุมสงบข้างใน Morrow",
-    visitLabel: "ที่ตั้งและเวลาเปิด-ปิด",
+    galleryTitle: "มุมสบาย ๆ ใน Morrow",
+    visitLabel: "ที่ตั้งและเวลาเปิด–ปิด",
     visitTitle: "แวะมานั่งเล่นกันที่อารีย์",
     visitDesc:
-      "สั่งกล่องเบเกอรี่ล่วงหน้า จองโต๊ะยาวสำหรับกลุ่มเล็กตอนเช้า หรือทักมาสอบถามทาง LINE ได้เลยครับ",
-    addressTitle: "42 อารีย์ ซอย 4 (ฝั่งเหนือ) พญาไท กรุงเทพฯ 10400",
+      "สั่งขนมอบยกกล่องล่วงหน้า จองโต๊ะยาวสำหรับนัดคุยช่วงเช้า หรือทักมาสอบถามทาง LINE ได้เลยครับ",
+    addressTitle: "42 อารีย์ซอย 4 (ฝั่งเหนือ) เขตพญาไท กรุงเทพฯ 10400",
     addressSub: "เดินจาก BTS อารีย์ ทางออก 3 ประมาณ 6 นาที · มีที่จอดรถหลังร้าน 6 คัน",
     hoursTitle: "เปิดทุกวัน · 07:30 – 17:30 น.",
     hoursSub: "ครัวปิดรับออเดอร์ 16:45 น.",
     phoneTitle: "02-000-0142",
-    lineBtn: "แชตทาง LINE OA",
+    lineBtn: "ทักแชตทาง LINE",
     footerCta: "อยากได้เว็บคาเฟ่ 2 ภาษาแบบนี้สำหรับร้านของคุณ?",
-    footerBtn: "ขอทำเว็บสไตล์นี้",
-    moreDemos: "ดูตัวอย่างอื่น",
+    footerBtn: "สนใจทำเว็บสไตล์นี้",
+    moreDemos: "ดูเว็บตัวอย่างอื่น",
     lineModalTitle: "LINE Official Account",
     lineModalDesc:
       "บนเว็บไซต์จริงของร้าน ปุ่มนี้จะเปิดหน้าแชต LINE OA หรือแสดง QR Code ให้ลูกค้าสแกนสั่งล่วงหน้าและถามทางได้ทันทีครับ",
-    lineIdLabel: "LINE ID ตัวอย่าง",
-    done: "ปิดหน้าต่าง",
+    lineIdLabel: "LINE ID ตัวอย่าง (เดโม่)",
+    done: "ปิด",
   },
 } as const;
 
@@ -129,21 +129,21 @@ const MENU_DATA: Record<
     {
       name: "Morrow Dirty",
       descEn: "Chilled house oat-cream milk layered beneath a double ristretto of seasonal Chiang Rai roast.",
-      descTh: "นมครีมโอ๊ตแช่เย็นจัดราดช็อตดับเบิลริสเทรตโตเมล็ดเชียงรายประจำฤดูกาล",
+      descTh: "นมโอ๊ตสูตรครีมมี่แช่เย็นจัด ท็อปด้วยดับเบิลริสเทรตโตจากเมล็ดเชียงรายประจำฤดูกาล",
       price: "฿135",
       badgeEn: "Signature",
-      badgeTh: "แนะนำ",
+      badgeTh: "ซิกเนเจอร์",
     },
     {
       name: "Honeycomb Flat White",
       descEn: "Velvety microfoam paired with northern Thai wildflower honey and crisp dark-cocoa notes.",
-      descTh: "ฟองนมเนียนละเอียดหอมน้ำผึ้งป่าภาคเหนือ ตัดกับรสโกโก้เข้มปลายช็อต",
+      descTh: "ฟองนมเนียนนุ่ม หอมน้ำผึ้งป่าภาคเหนือ ตัดกับรสโกโก้เข้มช่วงท้าย",
       price: "฿125",
     },
     {
       name: "Orange Blossom Americano",
       descEn: "Light-medium espresso over ice with Valencia orange reduction and sparkling tonic.",
-      descTh: "เอสเพรสโซคั่วกลาง-อ่อน เสิร์ฟคู่ซอสส้มวาเลนเซียและโทนิคซ่าสดชื่น",
+      descTh: "เอสเพรสโซคั่วอ่อน–กลาง รินบนส้มวาเลนเซียเคี่ยวหอม ๆ และโทนิคซ่าสดชื่น",
       price: "฿130",
       badgeEn: "House Favorite",
       badgeTh: "ขายดี",
@@ -151,19 +151,19 @@ const MENU_DATA: Record<
     {
       name: "Classic Cortado",
       descEn: "Equal parts ristretto and lightly steamed milk served warm in a 4.5 oz stoneware glass.",
-      descTh: "ริสเทรตโตและนมอุ่นสัดส่วนเท่ากัน เสิร์ฟในแก้วสโตนแวร์ขนาด 4.5 ออนซ์",
+      descTh: "ริสเทรตโตและนมอุ่นสัดส่วน 1:1 กลมกล่อมกำลังดี เสิร์ฟในแก้วสโตนแวร์ 4.5 ออนซ์",
       price: "฿105",
     },
     {
       name: "Smoked Vanilla Latte",
       descEn: "House-infused Madagascar vanilla bean syrup balanced with nutty, caramelized espresso.",
-      descTh: "ไซรัปวานิลลามาดากัสการ์เคี่ยวเอง หอมหวานกำลังดีคู่เอสเพรสโซโทนถั่วคั่ว",
+      descTh: "ไซรัปวานิลลามาดากัสการ์โฮมเมด หอมละมุน เข้ากันดีกับเอสเพรสโซโทนถั่วคั่วคาราเมล",
       price: "฿120",
     },
     {
       name: "Cold Brew Tonic",
       descEn: "16-hour slow-steeped concentrate poured over botanical tonic water and rosemary sprig.",
-      descTh: "กาแฟสกัดเย็น 16 ชั่วโมง รินบนโทนิคสมุนไพรหอมโรสแมรี่สด",
+      descTh: "กาแฟสกัดเย็นนาน 16 ชั่วโมง รินบนโทนิคซ่า แต่งกลิ่นด้วยโรสแมรี่สด",
       price: "฿125",
     },
   ],
@@ -171,21 +171,21 @@ const MENU_DATA: Record<
     {
       name: "Doi Pangkhon Washed",
       descEn: "Jasmine tea aroma, Meyer lemon acidity, and a clean honeyed finish. Hand-poured V60.",
-      descTh: "หอมกลิ่นชามะลิ เปรี้ยวสดชื่นแบบเลมอน จบด้วยความหวานน้ำผึ้ง ดริป V60",
+      descTh: "ดริปมือ V60 หอมชามะลิ สดชื่นด้วยโน้ตเลมอน และความหวานคลีนแบบน้ำผึ้งตอนจบ",
       price: "฿150",
       badgeEn: "Single Origin",
-      badgeTh: "เมล็ดเดียว",
+      badgeTh: "ซิงเกิลออริจิน",
     },
     {
       name: "Ethiopia Yirgacheffe",
       descEn: "Bright bergamot, white peach, and delicate floral sweetness served with tasting card.",
-      descTh: "กลิ่นเบอร์กามอต พีชขาว และดอกไม้อ่อน ๆ เสิร์ฟพร้อมการ์ดโน้ตรสชาติ",
+      descTh: "หอมกลิ่นเบอร์กามอต พีชขาว และดอกไม้ละมุน เสิร์ฟพร้อมการ์ดบอกคาแรกเตอร์กาแฟ",
       price: "฿180",
     },
     {
       name: "Uji Ceremonial Matcha Latte",
       descEn: "Stone-milled first-harvest Japanese matcha whisked to order with fresh or oat milk.",
-      descTh: "มัทฉะเกรดพิธีการจากเมืองอุจิ ตีสดทุกแก้ว เลือกนมสดหรือนมโอ๊ตได้",
+      descTh: "มัทฉะเกรดพิธีชงชาจากเมืองอุจิ บดหินโม่ ตีสดแก้วต่อแก้ว เลือกได้ทั้งนมสดและนมโอ๊ต",
       price: "฿155",
       badgeEn: "Popular",
       badgeTh: "ยอดนิยม",
@@ -193,13 +193,13 @@ const MENU_DATA: Record<
     {
       name: "Hojicha Cream Cloud",
       descEn: "Roasted Kyoto green tea with gentle caramel warmth, topped with lightly salted milk foam.",
-      descTh: "ชาเขียวคั่วเกียวโตกลิ่นคาราเมลอุ่น ๆ ท็อปครีมฟองนมเค็มปลายลิ้น",
+      descTh: "โฮจิฉะคั่วหอมจากเกียวโต โทนคาราเมลนุ่ม ๆ ท็อปด้วยครีมฟองนมเค็มนิด ๆ",
       price: "฿145",
     },
     {
       name: "Cascara & Plum Spritz",
       descEn: "Chilled coffee-cherry tea steeped with salted umeboshi and sparkling mineral water.",
-      descTh: "ชาเปลือกกาแฟแช่เย็นผสมบ๊วยญี่ปุ่นและน้ำแร่ซ่า ดื่มง่ายสดชื่น",
+      descTh: "ชาเปลือกเชอร์รี่กาแฟสกัดเย็น ผสมบ๊วยอุเมะโบชิและน้ำแร่ซ่า เปรี้ยวอมหวานสดชื่น",
       price: "฿115",
     },
   ],
@@ -207,36 +207,36 @@ const MENU_DATA: Record<
     {
       name: "Cultured Butter Croissant",
       descEn: "72-hour laminated sourdough dough baked each morning until shatteringly flaky.",
-      descTh: "แป้งซาวโดวจ์รีดเนยหมัก 72 ชั่วโมง อบใหม่ทุกเช้า กรอบนอกฉ่ำเนยข้างใน",
+      descTh: "ครัวซองต์แป้งซาวโดวจ์หมัก 72 ชั่วโมง รีดเนยฝรั่งเศส อบใหม่ทุกเช้า กรอบนอกหอมฉ่ำเนยข้างใน",
       price: "฿95",
       badgeEn: "Baked Daily",
-      badgeTh: "อบใหม่ทุกวัน",
+      badgeTh: "อบสดทุกวัน",
     },
     {
       name: "Cardamom Morning Bun",
       descEn: "Twisted brioche rolled in freshly crushed green cardamom, brown sugar, and orange zest.",
-      descTh: "บริยอชคลุกกระวานเขียวบดสด น้ำตาลทรายแดง และผิวส้มหอมอบอุ่น",
+      descTh: "ขนมปังบริยอชบิดเกลียว คลุกกระวานเขียวบดสด น้ำตาลทรายแดง และผิวส้มหอมละมุน",
       price: "฿110",
     },
     {
       name: "Truffle Egg Brioche Toast",
       descEn: "Soft scrambled pasture eggs, chives, and aged cheddar over toasted milk bread.",
-      descTh: "ไข่คนเนื้อนุ่มกลิ่นทรัฟเฟิล ชีสเชดดาร์ และกุยช่ายบนขนมปังนมปิ้งหอมกรุ่น",
+      descTh: "ไข่คนเนื้อนุ่มหอมทรัฟเฟิล เชดดาร์ชีส และต้นหอมฝรั่งซอย เสิร์ฟบนขนมปังบริยอชปิ้งหอมเนย",
       price: "฿210",
     },
     {
       name: "Ricotta & Fig Tartine",
       descEn: "Whipped house ricotta, fresh black figs, toasted walnuts, and thyme honey on country loaf.",
-      descTh: "ริคอตต้าตีเอง มะเดื่อฝรั่งสด วอลนัทคั่ว และน้ำผึ้งไทม์บนขนมปังคันทรี",
+      descTh: "ริคอตต้าชีสตีสดโฮมเมด มะเดื่อฝรั่งสด วอลนัทคั่ว และน้ำผึ้งหอมใบไทม์ บนขนมปังซาวโดวจ์คันทรี",
       price: "฿220",
     },
     {
       name: "Burnt Honey Basque Cheesecake",
       descEn: "Creamy caramelized center finished with flaky sea salt and roasted sesame crumble.",
-      descTh: "ชีสเค้กหน้าไหม้เนื้อครีมเยิ้ม โรยเกลือทะเลและครัมเบิลงาคั่วหอมมัน",
+      descTh: "บาสก์ชีสเค้กหน้าไหม้หอมน้ำผึ้ง เนื้อครีมมี่นุ่มละมุน ตัดรสด้วยเกลือทะเลและครัมเบิลงาคั่ว",
       price: "฿155",
       badgeEn: "Weekend",
-      badgeTh: "ศุกร์–อาทิตย์",
+      badgeTh: "เฉพาะเสาร์–อาทิตย์",
     },
   ],
 };
@@ -247,14 +247,14 @@ const GALLERY_ITEMS = [
     enTitle: "The Morning Bar",
     thTitle: "บาร์กาแฟยามเช้า",
     enCap: "Hand-poured coffee and soft natural light from 07:30 daily.",
-    thCap: "กาแฟดริปแก้วต่อแก้วท่ามกลางแสงธรรมชาติตั้งแต่ 07:30 น.",
+    thCap: "กาแฟดริปแก้วต่อแก้ว ท่ามกลางแสงธรรมชาติตั้งแต่ 07:30 น.",
   },
   {
     src: "/images/demos/morrow/menu-table.webp",
     enTitle: "Table Rituals",
-    thTitle: "โต๊ะเล็กกับขนมอบสด",
+    thTitle: "กาแฟคู่ขนมอบสดใหม่",
     enCap: "Seasonal drinks paired with small-batch laminated pastries.",
-    thCap: "เครื่องดื่มตามฤดูกาลจับคู่ครัวซองต์และขนมโฮมเมด",
+    thCap: "เครื่องดื่มตามฤดูกาล เสิร์ฟคู่ครัวซองต์และขนมอบโฮมเมด",
   },
   {
     src: "/images/demos/morrow/interior.webp",
@@ -765,7 +765,7 @@ export function MorrowCafeDemo() {
             </p>
             <p className="text-xs text-white/60">
               {cafeLang === "th"
-                ? "เว็บตัวอย่างแนวคิดโดย Origoform · ข้อมูลร้านและที่อยู่เป็นข้อมูลสมมติ"
+                ? "เว็บไซต์ตัวอย่างแนวคิดโดย Origoform · ชื่อร้าน ที่อยู่ และช่องทางติดต่อเป็นข้อมูลสมมติ"
                 : "Fictional concept demonstration by Origoform · Address & contacts are illustrative."}
             </p>
           </div>
@@ -851,7 +851,7 @@ export function MorrowCafeDemo() {
               className="w-full mb-3 py-2.5 px-4 rounded-xl text-xs font-semibold text-center block text-white"
               style={{ backgroundColor: "#1D4ED8" }}
             >
-              {cafeLang === "th" ? "อยากได้เว็บคาเฟ่แบบนี้? ติดต่อ Origoform →" : "Want a real café site like this? →"}
+              {cafeLang === "th" ? "อยากได้เว็บคาเฟ่แบบนี้ให้ร้านคุณ? ติดต่อ Origoform →" : "Want a real café site like this? →"}
             </Link>
 
             <button

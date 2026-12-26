@@ -48,7 +48,7 @@ export function DemoPreviewBar({
             className="inline-flex items-center gap-1.5 py-1.5 min-h-[36px] whitespace-nowrap font-medium text-[#F1F5F9] hover:text-[#60A5FA] transition-colors"
           >
             <ArrowLeft size={13} aria-hidden="true" />
-            <span>{isTh ? "ทั้งหมด" : "Demos"}</span>
+            <span>{isTh ? "ดูตัวอย่างอื่น" : "Demos"}</span>
           </Link>
           <span className="hidden sm:inline text-white/25" aria-hidden="true">|</span>
           <span className="hidden sm:inline-flex items-center gap-2 text-slate-300 truncate">
@@ -62,11 +62,11 @@ export function DemoPreviewBar({
         {/* Always-visible concept demo disclaimer on desktop & compact badge on mobile */}
         <span className="hidden lg:inline text-[11px] font-mono tracking-wide text-slate-300 whitespace-nowrap">
           {isTh
-            ? `เว็บตัวอย่างแบรนด์สมมติ (ไม่ใช่งานลูกค้าจริง) · เริ่มต้น ${price.thb}`
+            ? `เว็บตัวอย่าง (แบรนด์สมมติ) · สไตล์นี้เริ่มต้น ${price.thb}`
             : `Concept Demo · Fictional Brand · Similar build from ${price.thb} / ${price.usd}`}
         </span>
         <span className="lg:hidden text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 border border-slate-700 text-slate-300 whitespace-nowrap">
-          {isTh ? "ตัวอย่างจำลอง" : "Concept Demo"}
+          {isTh ? "เว็บตัวอย่าง" : "Concept Demo"}
         </span>
 
         <Link
@@ -78,9 +78,9 @@ export function DemoPreviewBar({
           }}
         >
           <span className="hidden sm:inline">
-            {isTh ? "ขอทำเว็บสไตล์นี้" : "Request Similar Site"}
+            {isTh ? "สนใจทำเว็บสไตล์นี้" : "Request Similar Site"}
           </span>
-          <span className="sm:hidden">{isTh ? "อยากได้แบบนี้" : "Build Similar"}</span>
+          <span className="sm:hidden">{isTh ? "ทำสไตล์นี้" : "Build Similar"}</span>
           <ArrowRight size={11} aria-hidden="true" />
         </Link>
       </div>
