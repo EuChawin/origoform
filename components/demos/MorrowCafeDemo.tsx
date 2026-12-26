@@ -542,7 +542,7 @@ export function MorrowCafeDemo() {
             <div
               role="tablist"
               aria-label="Menu categories"
-              className="inline-flex flex-wrap p-1.5 rounded-2xl md:rounded-full border gap-1 self-start"
+              className="inline-flex flex-wrap sm:flex-nowrap shrink-0 p-1.5 rounded-2xl md:rounded-full border gap-1 self-start"
               style={{ backgroundColor: "#EFE9DE", borderColor: "#D6CBB8" }}
             >
               {t.tabs.map((tab) => {
@@ -556,7 +556,7 @@ export function MorrowCafeDemo() {
                     aria-selected={active}
                     aria-controls={`morrow-panel-${tab.id}`}
                     onClick={() => setActiveTab(tab.id)}
-                    className="px-4 py-2 min-h-[40px] rounded-xl md:rounded-full text-xs sm:text-sm font-medium transition-colors"
+                    className="px-4 py-2 min-h-[40px] rounded-xl md:rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors"
                     style={
                       active
                         ? { backgroundColor: "#3B5241", color: "#F7F3EC" }

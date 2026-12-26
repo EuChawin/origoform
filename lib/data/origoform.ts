@@ -12,8 +12,7 @@ export const ORIGOFORM_CONFIG = {
   tagline:
     "Web & product engineering studio built from first principles — fixed scope, fast delivery, and 100% code ownership.",
   location: "Bangkok, Thailand · Working Worldwide",
-  /** Switch to hello@origoform.com after registering origoform.com + Cloudflare Email Routing. */
-  email: "europhaikeaw@gmail.com",
+  email: "hello@origoform.com",
   fastworkUrl: null as string | null,
   lineUrl: null as string | null,
   lineId: null as string | null,

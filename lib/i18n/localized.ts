@@ -296,7 +296,7 @@ const TIMELINES_TH = [
 ] as const;
 
 const SOURCES_TH = [
-  { value: "Founder Portfolio (euchawin.vercel.app)", label: "พอร์ตผู้ก่อตั้ง (euchawin.vercel.app)" },
+  { value: "Founder Portfolio (portfolio.euchawin.workers.dev)", label: "พอร์ตผู้ก่อตั้ง (portfolio.euchawin.workers.dev)" },
   { value: "LinkedIn", label: "LinkedIn" },
   { value: "Instagram / TikTok", label: "Instagram / TikTok" },
   { value: "GitHub", label: "GitHub" },

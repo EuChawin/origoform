@@ -35,8 +35,8 @@ const DEMO_BUSINESS_TYPE_MAP: Record<string, string> = {
 };
 
 const SOURCE_PARAM_MAP: Record<string, string> = {
-  portfolio: "Founder Portfolio (euchawin.vercel.app)",
-  euchawin: "Founder Portfolio (euchawin.vercel.app)",
+  portfolio: "Founder Portfolio (portfolio.euchawin.workers.dev)",
+  euchawin: "Founder Portfolio (portfolio.euchawin.workers.dev)",
   linkedin: "LinkedIn",
   github: "GitHub",
 };
