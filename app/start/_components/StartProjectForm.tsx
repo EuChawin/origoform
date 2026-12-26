@@ -246,7 +246,10 @@ export function StartProjectForm({
           _gotcha: gotcha,
         }),
       });
-      const json = await res.json().catch(() => ({}));
+      const json = (await res.json().catch(() => ({}))) as {
+        error?: unknown;
+        fieldErrors?: Record<string, string>;
+      };
       if (res.ok) {
         lastSubmittedRef.current = Date.now();
         setFormState("success");
