@@ -7,17 +7,19 @@
 /.next/
 /out/
 
-# cloudflare / opentnext
+# cloudflare / opennext
 /.open-next/
 /.wrangler/
 
 # vercel
 /.vercel
 
-# env files
+# env & local secrets
 .env
-.env.local
-.env*.local
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
 
 # logs & os
 npm-debug.log*

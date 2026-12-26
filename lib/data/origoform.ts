@@ -2,7 +2,7 @@ export const ORIGOFORM_CONFIG = {
   name: "Origoform",
   founderName: "Chawin Phaikeaw",
   founderNameTh: "ชวิน ไพรเขียว",
-  founderRole: "Founder & Computer Engineering Student, KMITL",
+  founderRole: "Founder & Lead Engineer · Computer Engineering, KMITL",
   siteUrl: (
     process.env.NEXT_PUBLIC_SITE_URL || "https://origoform.vercel.app"
   ).replace(/\/+$/, ""),
@@ -10,13 +10,11 @@ export const ORIGOFORM_CONFIG = {
     process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://euchawin.vercel.app"
   ).replace(/\/+$/, ""),
   tagline:
-    "First-principles digital products, shaped cleanly — fast, maintainable, and 100% owned by you.",
+    "Web & product engineering studio built from first principles — fixed scope, fast delivery, and 100% code ownership.",
   location: "Bangkok, Thailand · Working Worldwide",
   /** Switch to hello@origoform.com after registering origoform.com + Cloudflare Email Routing. */
   email: "europhaikeaw@gmail.com",
-  /** Set once your Fastwork Thailand seller profile/gig URL is published. */
   fastworkUrl: null as string | null,
-  /** Set once your official Origoform LINE OA link / ID is ready. */
   lineUrl: null as string | null,
   lineId: null as string | null,
   responseTime: "24–48 hours",
@@ -63,23 +61,23 @@ export const ORIGO_SERVICES: OrigoService[] = [
     shortTitle: "Landing Pages",
     availability: "Available Now",
     tagline:
-      "Clean, mobile-ready personal portfolios, CVs, and focused landing pages — shipped fast without clunky website builders.",
+      "High-clarity personal portfolios and product launch pages — engineered in Next.js without slow website builders.",
     problem:
-      "Many students, creators, and founders either have no website at all or rely on generic link-in-bio pages that don't reflect the quality of their work.",
+      "Most students, independent professionals, and early founders rely on generic link-in-bio pages or rigid templates that fail to reflect the quality of their work.",
     approach:
-      "Every site is custom-built with Next.js and Tailwind CSS — no bloated Wix or WordPress themes — so pages load fast on Thai 4G/5G and stay easy to update. Layout, typography, mobile QA, and deployment are handled directly before you approve the live preview.",
+      "Every page is custom-built with Next.js and Tailwind CSS for instant mobile loading and straightforward future updates. Layout, responsive QA, SEO metadata, and deployment are handled directly before final approval.",
     startingThb: "฿4,500",
     startingUsd: "$250",
     rangeThb: "฿4,500 – ฿9,500",
     rangeUsd: "$250 – $500",
     timeline: "5 – 10 days",
     deliverables: [
-      "Clean responsive design (desktop, tablet, mobile)",
-      "Modern Next.js & Tailwind CSS build",
-      "Email contact form (e.g. Formspree)",
-      "Basic SEO metadata & social link preview",
-      "Optional light & dark mode toggle",
-      "Deployment to Cloudflare / Vercel & full GitHub repo handover",
+      "Custom responsive layout (desktop, tablet, mobile)",
+      "Next.js & Tailwind CSS production build",
+      "Inquiry or waitlist form routed to email",
+      "SEO metadata, OpenGraph preview & sitemap",
+      "Optional light & dark mode",
+      "Deployment to Cloudflare / Vercel & full GitHub ownership",
     ],
     packages: [
       {
@@ -88,12 +86,12 @@ export const ORIGO_SERVICES: OrigoService[] = [
         priceUsd: "$250 – $350",
         timeline: "5 – 7 days",
         summary:
-          "Best for a focused product launch, personal profile, or clean link hub that looks sharp on every screen.",
+          "Built for a focused product launch, personal profile, or clean link hub that converts on desktop and mobile.",
         highlights: [
           "1 custom-structured scrolling page",
-          "Contact form & social/action links",
+          "Contact form & direct action links",
           "Basic SEO & fast static hosting setup",
-          "2 rounds of revisions included",
+          "2 structured revision rounds included",
         ],
       },
       {
@@ -102,24 +100,24 @@ export const ORIGO_SERVICES: OrigoService[] = [
         priceUsd: "$350 – $500",
         timeline: "1 – 2 weeks",
         summary:
-          "Ideal for students, designers, freelancers, and startups wanting dedicated pages for work, pricing, about, and contact.",
+          "Dedicated pages for work, pricing, about, and contact — ideal for independent specialists and startups.",
         highlights: [
-          "2–4 clean, consistent pages",
-          "Organized project or product showcase",
+          "2–4 cohesive, responsive pages",
+          "Structured project or product showcase",
           "Optional light/dark theme",
           "Full GitHub handover & walkthrough",
         ],
       },
     ],
     goodFit: [
-      "Students, freelancers, creators, and founders needing a clean site",
-      "Focused one-page product or service launches",
-      "People who already have basic text/photos ready (or can share notes)",
+      "Founders, designers, students, and freelancers needing a credible web presence",
+      "Focused single-product or waitlist launch pages",
+      "Teams ready to share core text, photos, or rough notes",
     ],
     notAFit: [
-      "Full online stores with shopping carts and payment gateways",
-      "Custom web apps with complex user accounts or heavy backend logic",
-      "Urgent 24-hour rush builds with undecided content",
+      "Full e-commerce stores with shopping carts and payment gateways",
+      "Complex SaaS web apps with authentication or heavy backend logic",
+      "24-hour rush builds without finalized content",
     ],
   },
   {
@@ -129,11 +127,11 @@ export const ORIGO_SERVICES: OrigoService[] = [
     shortTitle: "Business Sites",
     availability: "Available Now",
     tagline:
-      "Clear, trustworthy multi-page websites for small businesses, cafés, clinics, and local studios — easy to read and priced sensibly.",
+      "Credible multi-page websites for SMEs, cafés, clinics, and independent studios — fast on mobile and easy to maintain.",
     problem:
-      "Small businesses often only have a Facebook page or an outdated, slow template site that feels awkward on phones and makes it hard for customers to find key info.",
+      "Growing businesses often rely solely on social pages or outdated templates that break on phones and make pricing, services, or inquiries harder to find.",
     approach:
-      "Simple and complete: clear pages that explain what you do, look trustworthy on mobile, make it easy to message or inquire, and live on hosting you own directly.",
+      "We structure clear conversion pages, connect direct inquiry or LINE routing, optimize mobile performance, and deploy directly to hosting accounts you own.",
     startingThb: "฿12,000",
     startingUsd: "$600",
     rangeThb: "฿12,000 – ฿25,000",
@@ -142,10 +140,10 @@ export const ORIGO_SERVICES: OrigoService[] = [
     deliverables: [
       "4–7 custom responsive pages",
       "Single language included (TH or EN); bilingual add-on available",
-      "Inquiry or booking-request form routed to email or spreadsheet",
-      "On-page SEO, sitemap & basic analytics",
-      "Optional simple content-update setup",
-      "Domain connection, deployment & full code handover",
+      "Inquiry or booking-request form routed to email / sheet",
+      "On-page SEO, sitemap & social preview cards",
+      "Optional editable content setup (Markdown, Notion, or Supabase CMS)",
+      "Domain setup, deployment & full repository handover",
     ],
     packages: [
       {
@@ -154,38 +152,38 @@ export const ORIGO_SERVICES: OrigoService[] = [
         priceUsd: "$600 – $850",
         timeline: "2 weeks",
         summary:
-          "Home, About, Services, Work/Gallery, and Contact — everything a small business needs to look credible online.",
+          "Home, About, Services, Work/Gallery, and Contact — everything a business needs to convert visitors online.",
         highlights: [
           "4–5 responsive, fast-loading pages",
           "Inquiry form & LINE / phone / map links",
-          "SEO basics & sitemap setup",
-          "2 revision rounds included",
+          "SEO basics & XML sitemap",
+          "2 structured revision rounds included",
         ],
       },
       {
-        name: "Business Site + Simple Content Setup (5–7 Pages)",
+        name: "Business Site + Editable CMS (5–7 Pages)",
         priceThb: "฿19,000 – ฿25,000",
         priceUsd: "$900 – $1,200",
         timeline: "2 – 3 weeks",
         summary:
-          "For businesses that want a slightly larger site plus an easy way to update text, services, or posts without editing code.",
+          "Expanded page structure plus an editable content workflow (Markdown, Notion, or lightweight CMS) so your team can update copy without touching code.",
         highlights: [
-          "5–7 pages with consistent layout",
-          "Simple editable content setup",
-          "Inquiry routing to email / sheet",
-          "Short walkthrough on how to update content",
+          "5–7 pages with consistent layout system",
+          "Editable content setup (Markdown / Notion / CMS)",
+          "Inquiry routing to email or spreadsheet",
+          "Recorded walkthrough for your team",
         ],
       },
     ],
     goodFit: [
-      "Small businesses, cafés, clinics, tutors, and independent studios",
-      "Teams replacing slow, outdated templates with a clean modern site",
-      "Clients comfortable sharing their business details, photos, and feedback",
+      "SMEs, cafés, clinics, advisory practices, and independent studios",
+      "Businesses replacing slow, dated templates with a modern stack",
+      "Owners ready to share brand materials and review drafts promptly",
     ],
     notAFit: [
-      "Multi-vendor marketplaces, booking engines with live payment splits, or ERPs",
-      "Projects needing full brand identity, logo design, or paid ads management",
-      "Heavy custom backend systems requiring dedicated 24/7 support",
+      "Multi-vendor marketplaces, live-payment booking engines, or ERPs",
+      "Full brand-identity systems, custom illustration, or paid ad buying",
+      "Enterprise backends requiring 24/7 on-call SRE support",
     ],
   },
   {
@@ -195,22 +193,22 @@ export const ORIGO_SERVICES: OrigoService[] = [
     shortTitle: "Refresh & Fixes",
     availability: "Available Now",
     tagline:
-      "Polish an existing site that feels dated, breaks on mobile, or just needs clean spacing, faster images, and updated content.",
+      "Upgrade an existing site with sharper hierarchy, fixed mobile layouts, compressed imagery, and updated content.",
     problem:
-      "Sometimes you don't need a full rebuild — just sharper typography, working mobile layouts, updated copy, and a faster, cleaner first impression.",
+      "Not every site needs a ground-up rebuild. Often, tightening typography, fixing phone layouts, shrinking oversized images, and clarifying CTAs delivers an immediate lift.",
     approach:
-      "Share your current site link or repository, get a plain-language list of practical fixes, and review a live preview before anything goes public.",
+      "Share your URL or repository for a plain-language audit and fixed quote, then verify every improvement on a live preview link before publishing.",
     startingThb: "฿3,500",
     startingUsd: "$180",
     rangeThb: "฿3,500 – ฿10,000",
     rangeUsd: "$180 – $500",
     timeline: "3 – 7 days",
     deliverables: [
-      "Layout & typography cleanup for outdated pages",
+      "Layout, spacing & typography upgrades",
       "Mobile & tablet responsiveness fixes",
-      "Image compression & basic loading-speed cleanup",
-      "Updating copy, links, buttons & contact forms",
-      "Live preview link before publishing changes",
+      "Image compression (WebP) & speed cleanup",
+      "Copy, link, button & contact form fixes",
+      "Live preview verification before launch",
     ],
     packages: [
       {
@@ -219,12 +217,12 @@ export const ORIGO_SERVICES: OrigoService[] = [
         priceUsd: "$180 – $300",
         timeline: "3 – 5 days",
         summary:
-          "Fix awkward mobile spacing, broken links/forms, messy sections, and slow oversized images on 1–2 key pages.",
+          "Resolve broken mobile spacing, outdated links/forms, and slow oversized images across 1–2 priority pages.",
         highlights: [
-          "1–2 key pages cleaned up",
+          "1–2 priority pages upgraded",
           "Mobile overflow & alignment fixes",
-          "Updated links, forms & image sizes",
-          "Live preview before launch",
+          "Updated links, forms & WebP images",
+          "Live preview approval before launch",
         ],
       },
       {
@@ -233,42 +231,42 @@ export const ORIGO_SERVICES: OrigoService[] = [
         priceUsd: "$320 – $500",
         timeline: "5 – 7 days",
         summary:
-          "A cohesive visual polish across up to 5 existing pages — better typography, spacing, hierarchy, and updated copy.",
+          "A cohesive typography, spacing, and hierarchy pass across up to 5 existing pages with updated content.",
         highlights: [
           "Up to 5 pages refreshed visually",
-          "Consistent fonts, colors & button styles",
-          "Basic SEO & metadata cleanup",
-          "2 revision rounds included",
+          "Consistent type scale, color & CTA system",
+          "Metadata & SEO baseline cleanup",
+          "2 structured revision rounds included",
         ],
       },
     ],
     goodFit: [
-      "Sites that look fine on desktop but break or feel cramped on phones",
-      "Modern HTML/React/Next.js sites needing a cleaner look without starting over",
-      "Founders wanting quick, low-pressure improvements on a tight budget",
+      "Websites that render well on desktop but break on phones",
+      "Modern HTML/React/Next.js sites needing a cleaner visual pass",
+      "Teams seeking focused, high-ROI fixes on a defined budget",
     ],
     notAFit: [
-      "Legacy enterprise platforms or deeply broken custom PHP/WordPress plugins",
-      "Security incident response or payment-system debugging",
-      "Sites requiring full backend migrations",
+      "Legacy enterprise monoliths or broken PHP/WordPress plugin stacks",
+      "Security incident response or payment-gateway debugging",
+      "Full database or backend migrations",
     ],
   },
 ];
 
 export const ORIGO_ADDONS = [
   {
-    name: "Simple Monthly Care",
+    name: "Ongoing Care & Iteration",
     priceThb: "฿1,200 – ฿2,500 / mo",
     priceUsd: "$50 – $120 / mo",
     summary:
-      "Optional low-key maintenance after launch: small text/photo updates, adding new items or pages, keeping deployments healthy, and quick fixes.",
+      "Optional monthly maintenance with a 48-hour response target: minor text/photo updates, new items, dependency checks, and deployment upkeep.",
   },
   {
-    name: "Free 15-Min Project Chat",
+    name: "15-Min Discovery Chat",
     priceThb: "Free (15 min)",
     priceUsd: "Free (15 min)",
     summary:
-      "A quick, no-pressure chat over email or a short call to talk through what you need and share a plain written quote.",
+      "A focused email, LINE, or call check-in to confirm scope, timeline, and fit — followed by a fixed written quote.",
   },
 ] as const;
 
@@ -277,52 +275,52 @@ export const ORIGO_PROCESS = [
     step: "01",
     title: "Discovery (15 min)",
     description:
-      "Send a short note about what you want to build, your timeline, and your rough budget. Expect a direct reply within 24–48 hours with next steps.",
+      "Share your goals, page count, and target timeline. Expect a direct reply within 24–48 hours with honest recommendations.",
   },
   {
     step: "02",
-    title: "Simple Written Quote",
+    title: "Fixed Written Quote",
     description:
-      "You get a plain-language scope: which pages are included, timeline, fixed price, and revision limits — no surprise fees.",
+      "Receive exact deliverables, milestone pricing, timeline, revision rounds, and ownership terms in writing before work begins.",
   },
   {
     step: "03",
-    title: "Live Preview Link",
+    title: "Live Preview Approval",
     description:
-      "Once the 50% deposit is set, the site is built and delivered as a real clickable preview link so you can test desktop and phone layouts before final approval.",
+      "After the 50% deposit, we build and share a clickable preview URL so you can inspect desktop and mobile layouts thoroughly.",
   },
   {
     step: "04",
-    title: "Launch & Full Handover",
+    title: "Launch & Handover",
     description:
-      "After you approve the live preview and settle the remaining 50%, your domain is connected, deployed to your own hosting account, and the full GitHub repo is handed over.",
+      "Upon approval and the remaining 50% milestone, we connect your domain, deploy to your own hosting, and transfer full GitHub ownership.",
   },
 ] as const;
 
 export const ORIGO_FAQS = [
   {
     q: "Is Origoform an agency or founder-led?",
-    a: "Origoform is currently led and engineered directly by founder Chawin Phaikeaw (Computer Engineering student at KMITL, Bangkok). You communicate directly with the person designing, building, and deploying your site — zero account-manager overhead, and structured to grow cleanly as collaborators join.",
+    a: "Origoform is founder-led by Chawin Phaikeaw (Computer Engineering, KMITL, Bangkok). You work directly with the engineer designing, coding, and deploying your site — zero account-manager layers, and capped at 1–2 active projects for focused delivery.",
   },
   {
-    q: "What makes this different from a cheap template freelancer?",
-    a: "Instead of reskinning slow drag-and-drop themes full of plugin issues, every site is custom-engineered with Next.js and Tailwind CSS for mobile speed, clean SEO structure, and full GitHub/domain ownership — no lock-in.",
+    q: "How do billing, receipts, and payment methods work?",
+    a: "Standard projects use a 50/50 split: 50% deposit to start and 50% only after you approve the live preview. Thailand clients pay via PromptPay / Thai bank transfer with a written personal receipt (individual freelancer basis — VAT tax invoices are not currently issued). International clients pay via Wise or bank transfer with an invoice.",
   },
   {
     q: "How do hosting and domain costs work?",
-    a: "You own your domain and hosting accounts directly — never locked under ours. For most landing pages, portfolios, and small business sites, free tiers on Cloudflare Pages, Netlify, or Vercel cost $0/mo, leaving just your domain name (~$10–$15/yr).",
+    a: "Domains and hosting remain in your own accounts — never locked under ours. Most marketing sites and portfolios run at $0/mo on Cloudflare Pages, Vercel, or Netlify free tiers, leaving only your domain renewal (~$10–$15/yr).",
   },
   {
-    q: "What are your payment terms, methods, and revision limits?",
-    a: "Projects follow a simple 50/50 milestone split: 50% deposit to start and 50% only after you approve the live clickable preview before launch. Packages include 2 structured revision rounds. Payment options: PromptPay / Thai bank transfer (with written receipt) for Thailand, or Wise / international bank transfer (with invoice) worldwide.",
+    q: "What CMS tool is included in editable business sites?",
+    a: "Depending on your team's preference, editable setups use Git-backed Markdown/MDX files, a Notion workspace sync, or a lightweight headless CMS (e.g., Supabase) — paired with a short recorded walkthrough so non-technical staff can update text and items.",
   },
   {
-    q: "Is bilingual Thai + English included, and what if I don't have finished copy?",
-    a: "Base packages include one language (TH or EN). Full bilingual TH+EN switching is available as a +฿3,500 / +$150 add-on (or scoped into Business Site + Simple Content Setup). Share rough bullet points or your Facebook/IG page and we'll organize clear, scannable sections for you to approve.",
+    q: "Is bilingual Thai + English included?",
+    a: "Base packages include one language (TH or EN). Full bilingual TH+EN switching is available as a +฿3,500 / +$150 add-on. Share rough notes or social links and we'll help organize clear, scannable copy for approval.",
   },
   {
-    q: "How are timelines managed alongside university?",
-    a: "Origoform takes only 1–2 active projects at a time so every build gets proper focus and meets its agreed schedule. Every project starts with a realistic written timeline before you pay a deposit.",
+    q: "How do you manage continuity alongside university?",
+    a: "Origoform caps active engagements at 1–2 projects at a time and publishes exact milestone dates upfront in writing. Post-launch sites run on static/edge hosting in your own GitHub and cloud accounts, so you are never trapped or blocked.",
   },
 ] as const;
 
@@ -343,7 +341,7 @@ export const INQUIRY_BUDGETS = {
     "$180 – $350",
     "$350 – $500",
     "$600 – $850",
-    "$850 – $1,200",
+    "$900 – $1,200",
     "$1,200+",
     "Not sure yet",
   ],
@@ -357,6 +355,7 @@ export const INQUIRY_TIMELINES = [
 ] as const;
 
 export const INQUIRY_SOURCES = [
+  "Founder Portfolio (euchawin.vercel.app)",
   "LinkedIn",
   "Instagram / TikTok",
   "GitHub",

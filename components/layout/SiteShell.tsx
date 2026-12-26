@@ -18,10 +18,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[var(--btn-primary-bg)] focus:text-white focus:text-sm focus:font-medium focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-[3px] focus:bg-[var(--of-btn-bg)] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
       >
         {t.skipToMain}
       </a>
@@ -30,6 +30,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -36,7 +36,7 @@ const PROJECTS: FormaProject[] = [
     year: "2026",
     area: "310 m²",
     timeline: "6 months",
-    image: "/images/demos/forma/hero.jpg",
+    image: "/images/demos/forma/hero.webp",
     summary:
       "A quiet private residence anchored in honed travertine, smoked oak, and filtered high-rise daylight.",
     brief:
@@ -54,7 +54,7 @@ const PROJECTS: FormaProject[] = [
     year: "2025",
     area: "240 m²",
     timeline: "5 months",
-    image: "/images/demos/forma/residence.jpg",
+    image: "/images/demos/forma/residence.webp",
     summary:
       "Monolithic limestone dining kitchen crafted for slow weekend gatherings overlooking the hills.",
     brief:
@@ -72,7 +72,7 @@ const PROJECTS: FormaProject[] = [
     year: "2026",
     area: "185 m²",
     timeline: "4 months",
-    image: "/images/demos/forma/gallery.jpg",
+    image: "/images/demos/forma/gallery.webp",
     summary:
       "A restrained reception hall and client gallery for an independent investment advisory firm.",
     brief:
@@ -332,7 +332,7 @@ export function FormaStudioDemo() {
           style={{ borderColor: "#D8D8D0", backgroundColor: "#E7E7E2" }}
         >
           <Image
-            src="/images/demos/forma/hero.jpg"
+            src="/images/demos/forma/hero.webp"
             alt="FORMA Studio minimalist travertine living room"
             fill
             priority
@@ -575,18 +575,26 @@ export function FormaStudioDemo() {
                   <p className="text-sm text-white/70 max-w-md mx-auto">
                     Demo receipt for <strong>{enquiryName}</strong> ({enquiryType}). No message was sent and no data was stored.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setEnquiryName("");
-                      setEnquiryEmail("");
-                      setEnquiryScope("");
-                    }}
-                    className="px-5 py-2 text-xs uppercase tracking-[0.1em] border border-white/30 text-white hover:bg-white/10"
-                  >
-                    Reset Demo Form
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setEnquiryName("");
+                        setEnquiryEmail("");
+                        setEnquiryScope("");
+                      }}
+                      className="px-5 py-2 text-xs uppercase tracking-[0.1em] border border-white/30 text-white hover:bg-white/10"
+                    >
+                      Reset Demo Form
+                    </button>
+                    <Link
+                      href="/start?service=business-websites&demo=forma-studio"
+                      className="px-5 py-2 text-xs uppercase tracking-[0.1em] bg-[#1D4ED8] text-white hover:bg-[#2563EB] inline-flex items-center gap-1.5"
+                    >
+                      Want a Real Site Like This? →
+                    </Link>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleEnquirySubmit} className="space-y-5" noValidate>
