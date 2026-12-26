@@ -6,6 +6,7 @@ export default defineConfig({
     name: "origoform",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-26",
+    domains: ["origoform.com", "www.origoform.com"],
     observability: {
       enabled: true,
       traces: {
@@ -27,7 +28,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
-      NEXT_PUBLIC_SITE_URL: bindings.text("https://origoform.euchawin.workers.dev"),
+      NEXT_PUBLIC_SITE_URL: bindings.text("https://origoform.com"),
       NEXT_PUBLIC_PORTFOLIO_URL: bindings.text("https://portfolio.euchawin.workers.dev"),
       NEXT_PUBLIC_SUPABASE_URL: bindings.text("https://brnxzdmkwmxpxdloihiq.supabase.co"),
     },

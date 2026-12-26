@@ -25,7 +25,7 @@ const MAX_BODY_BYTES = 32_768;
 
 function getAllowedOrigins(request: Request): Set<string> {
   const allowed = new Set<string>();
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://origoform.vercel.app").replace(/\/+$/, "");
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://origoform.com").replace(/\/+$/, "");
   allowed.add(siteUrl);
   try {
     allowed.add(new URL(request.url).origin);
