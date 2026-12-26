@@ -15,7 +15,15 @@ export default defineConfig({
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
-      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
+      runWorkerFirst: [
+        "/*",
+        "!/_next/static/*",
+        "!/*/_next/static/*",
+        "!/images/*",
+        "!/brand/*",
+        "!/opengraph-image.png",
+        "!/favicon.ico",
+      ],
     },
     env: {
       ASSETS: bindings.assets(),
