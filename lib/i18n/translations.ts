@@ -147,27 +147,6 @@ export const TRANSLATIONS = {
         { metric: "100%", title: "Client ownership", detail: "Your domain, hosting account, and GitHub repository stay under your full control." },
         { metric: "24–48h", title: "Direct response SLA", detail: "Every inquiry and maintenance check-in goes directly to the lead engineer." },
       ],
-      roadmapLabel: "STUDIO ROADMAP",
-      roadmapHeading: "Focused today, structured to expand.",
-      roadmapNote:
-        "Today Origoform delivers fixed-scope websites directly. As commercial engagements and trusted collaborators expand, capabilities are structured into three tracks:",
-      roadmapPhases: [
-        {
-          tag: "Available Now",
-          title: "Digital",
-          desc: "Business websites, product launch pages, personal portfolios, and performance-focused visual refreshes.",
-        },
-        {
-          tag: "Custom Inquiry",
-          title: "Systems",
-          desc: "Select internal dashboards, lightweight CMS workflows, and practical API / AI automation prototypes.",
-        },
-        {
-          tag: "Long-Term",
-          title: "Labs",
-          desc: "Internal engineering tooling, R&D prototypes, and proprietary SaaS products.",
-        },
-      ],
       founderLabel: "FOUNDER & ACCOUNTABILITY",
       founderBody:
         "Chawin Phaikeaw (ชวิน ไพรเขียว) studies Computer Engineering (International Program) at KMITL, Bangkok. His background combines full-stack Next.js web builds, GCI World 2026 (UTokyo Matsuo-Iwasawa Lab), the ODOS program at Aalto University in Finland, and multimodal AI evaluation.",
@@ -523,27 +502,6 @@ export const TRANSLATIONS = {
         { metric: "50 / 50", title: "แบ่งชำระตามงวดงาน", detail: "มัดจำครึ่งแรกเริ่มงาน อีกครึ่งจ่ายหลังตรวจลิงก์ตัวอย่างผ่านแล้ว" },
         { metric: "100%", title: "สิทธิ์ความเป็นเจ้าของ", detail: "โดเมน โฮสติ้ง และโค้ดบน GitHub เป็นชื่อของคุณทั้งหมด" },
         { metric: "24–48 ชม.", title: "เวลาตอบกลับ", detail: "ทุกข้อความและการแจ้งอัปเดตส่งตรงถึงวิศวกรผู้ดูแล" },
-      ],
-      roadmapLabel: "ทิศทางสตูดิโอ",
-      roadmapHeading: "ชัดเจนในวันนี้ พร้อมขยายต่อในอนาคต",
-      roadmapNote:
-        "ปัจจุบัน Origoform โฟกัสงานพัฒนาเว็บไซต์แบบขอบเขตชัดเจน และวางโครงสร้างรองรับ 3 สายงานเมื่อผลงานและทีมขยายตัว:",
-      roadmapPhases: [
-        {
-          tag: "เปิดรับงานแล้ว",
-          title: "Digital",
-          desc: "เว็บไซต์ธุรกิจ หน้าเปิดตัวสินค้า พอร์ตโฟลิโอ และการปรับโฉมเว็บเดิมให้เร็วและคมชัด",
-        },
-        {
-          tag: "เสนอราคาเฉพาะงาน",
-          title: "Systems",
-          desc: "แดชบอร์ดภายใน ระบบจัดการเนื้อหาขนาดเล็ก และต้นแบบระบบอัตโนมัติเชื่อม API / AI",
-        },
-        {
-          tag: "ระยะยาว",
-          title: "Labs",
-          desc: "เครื่องมือภายใน งานวิจัยทดลอง และผลิตภัณฑ์ SaaS ของ Origoform เอง",
-        },
       ],
       founderLabel: "ผู้ก่อตั้งและความรับผิดชอบ",
       founderBody:

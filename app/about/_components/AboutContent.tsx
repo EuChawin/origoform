@@ -114,51 +114,6 @@ export function AboutContent() {
           </div>
         </section>
 
-        <section className="mb-16 pt-12 border-t" style={{ borderColor: "var(--of-border)" }}>
-          <p className="section-label mb-3">{t.roadmapLabel}</p>
-          <h2
-            className="font-display font-bold text-h2 mb-3"
-            style={{ color: "var(--of-ink)" }}
-          >
-            {t.roadmapHeading}
-          </h2>
-          <p
-            className="text-body-lg max-w-2xl leading-relaxed mb-8"
-            style={{ color: "var(--of-ink-2)" }}
-          >
-            {t.roadmapNote}
-          </p>
-
-          <div
-            className="grid grid-cols-1 md:grid-cols-3 border-t border-l"
-            style={{ borderColor: "var(--of-border)" }}
-          >
-            {t.roadmapPhases.map((phase, idx) => (
-              <div
-                key={phase.title}
-                className="border-r border-b p-7"
-                style={{
-                  background: "var(--of-surface)",
-                  borderColor: "var(--of-border)",
-                }}
-              >
-                <span className={idx === 0 ? "of-badge of-badge-success mb-4" : "of-badge of-badge-neutral mb-4"}>
-                  {phase.tag}
-                </span>
-                <h3
-                  className="font-display font-bold text-h3 mb-2"
-                  style={{ color: "var(--of-ink)" }}
-                >
-                  Origoform {phase.title}
-                </h3>
-                <p className="text-body-sm leading-relaxed" style={{ color: "var(--of-ink-2)" }}>
-                  {phase.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <section
           className="border grid grid-cols-1 lg:grid-cols-12 overflow-hidden"
           style={{
