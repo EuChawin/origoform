@@ -41,6 +41,18 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: ORIGOFORM_CONFIG.founderName, url: ORIGOFORM_CONFIG.portfolioUrl }],
   creator: ORIGOFORM_CONFIG.name,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -76,6 +88,7 @@ const orgJsonLd = {
   "@type": "ProfessionalService",
   name: ORIGOFORM_CONFIG.name,
   url: siteUrl,
+  logo: `${siteUrl}/icon-512.png`,
   description: ORIGOFORM_CONFIG.tagline,
   email: `mailto:${ORIGOFORM_CONFIG.email}`,
   areaServed: ["TH", "Worldwide"],

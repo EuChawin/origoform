@@ -24,6 +24,13 @@ export default defineConfig({
         "!/brand/*",
         "!/opengraph-image.png",
         "!/favicon.ico",
+        "!/favicon.svg",
+        "!/favicon-48x48.png",
+        "!/favicon-96x96.png",
+        "!/icon-192.png",
+        "!/icon-512.png",
+        "!/apple-touch-icon.png",
+        "!/site.webmanifest",
       ],
     },
     env: {
